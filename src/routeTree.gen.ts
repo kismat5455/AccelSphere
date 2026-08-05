@@ -10,15 +10,47 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as ApiAiLearningNavigatorRouteImport } from './routes/api/ai/learning-navigator'
+import { Route as ApiLearnerGoalsRouteImport } from './routes/api/learner/goals'
+import { Route as ApiLearnerProfileRouteImport } from './routes/api/learner/profile'
 import { Route as ApiOpenapiJsonRouteImport } from './routes/api/openapi.json'
+import { Route as AppGoalsGoalIdRouteImport } from './routes/app.goals.$goalId'
+import { Route as ApiLearnerGoalsGoalIdRouteImport } from './routes/api/learner/goals/$goalId'
+import { Route as AppGoalsGoalIdDiagnosisRouteImport } from './routes/app.goals.$goalId.diagnosis'
+import { Route as AppGoalsGoalIdDiagnosticRouteImport } from './routes/app.goals.$goalId.diagnostic'
+import { Route as AppGoalsGoalIdMapRouteImport } from './routes/app.goals.$goalId.map'
+import { Route as ApiLearnerActivitiesActivityIdSubmissionsRouteImport } from './routes/api/learner/activities/$activityId.submissions'
+import { Route as ApiLearnerGoalsGoalIdArchiveRouteImport } from './routes/api/learner/goals/$goalId.archive'
+import { Route as ApiLearnerGoalsGoalIdDiagnosisRouteImport } from './routes/api/learner/goals/$goalId/diagnosis'
+import { Route as ApiLearnerGoalsGoalIdDiagnosticRouteImport } from './routes/api/learner/goals/$goalId/diagnostic'
+import { Route as ApiLearnerGoalsGoalIdMapRouteImport } from './routes/api/learner/goals/$goalId/map'
+import { Route as ApiLearnerGoalsGoalIdSourcesRouteImport } from './routes/api/learner/goals/$goalId/sources'
+import { Route as AppGoalsGoalIdModulesModuleIdRouteImport } from './routes/app.goals.$goalId.modules.$moduleId'
+import { Route as ApiLearnerGoalsGoalIdDiagnosticCompleteRouteImport } from './routes/api/learner/goals/$goalId/diagnostic.complete'
+import { Route as ApiLearnerGoalsGoalIdDiagnosticMessagesRouteImport } from './routes/api/learner/goals/$goalId/diagnostic.messages'
+import { Route as ApiLearnerGoalsGoalIdDiagnosticStartRouteImport } from './routes/api/learner/goals/$goalId/diagnostic.start'
+import { Route as ApiLearnerGoalsGoalIdMapGenerateRouteImport } from './routes/api/learner/goals/$goalId/map.generate'
+import { Route as ApiLearnerGoalsGoalIdModulesModuleIdRouteImport } from './routes/api/learner/goals/$goalId/modules.$moduleId'
+import { Route as ApiLearnerGoalsGoalIdSourcesSourceIdRouteImport } from './routes/api/learner/goals/$goalId/sources/$sourceId'
+import { Route as ApiLearnerGoalsGoalIdSourcesTextRouteImport } from './routes/api/learner/goals/$goalId/sources/text'
+import { Route as ApiLearnerGoalsGoalIdModulesModuleIdGenerateRouteImport } from './routes/api/learner/goals/$goalId/modules.$moduleId.generate'
+import { Route as ApiLearnerGoalsGoalIdSourcesSourceIdProcessRouteImport } from './routes/api/learner/goals/$goalId/sources/$sourceId.process'
+import { Route as ApiLearnerGoalsGoalIdSourcesPdfPrepareRouteImport } from './routes/api/learner/goals/$goalId/sources/pdf.prepare'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SigninRoute = SigninRouteImport.update({
@@ -36,9 +68,29 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAiLearningNavigatorRoute = ApiAiLearningNavigatorRouteImport.update({
   id: '/api/ai/learning-navigator',
   path: '/api/ai/learning-navigator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLearnerGoalsRoute = ApiLearnerGoalsRouteImport.update({
+  id: '/api/learner/goals',
+  path: '/api/learner/goals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLearnerProfileRoute = ApiLearnerProfileRouteImport.update({
+  id: '/api/learner/profile',
+  path: '/api/learner/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiOpenapiJsonRoute = ApiOpenapiJsonRouteImport.update({
@@ -46,66 +98,359 @@ const ApiOpenapiJsonRoute = ApiOpenapiJsonRouteImport.update({
   path: '/api/openapi/json',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppGoalsGoalIdRoute = AppGoalsGoalIdRouteImport.update({
+  id: '/goals/$goalId',
+  path: '/goals/$goalId',
+  getParentRoute: () => AppRoute,
+} as any)
+const ApiLearnerGoalsGoalIdRoute = ApiLearnerGoalsGoalIdRouteImport.update({
+  id: '/$goalId',
+  path: '/$goalId',
+  getParentRoute: () => ApiLearnerGoalsRoute,
+} as any)
+const AppGoalsGoalIdDiagnosisRoute = AppGoalsGoalIdDiagnosisRouteImport.update({
+  id: '/diagnosis',
+  path: '/diagnosis',
+  getParentRoute: () => AppGoalsGoalIdRoute,
+} as any)
+const AppGoalsGoalIdDiagnosticRoute =
+  AppGoalsGoalIdDiagnosticRouteImport.update({
+    id: '/diagnostic',
+    path: '/diagnostic',
+    getParentRoute: () => AppGoalsGoalIdRoute,
+  } as any)
+const AppGoalsGoalIdMapRoute = AppGoalsGoalIdMapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => AppGoalsGoalIdRoute,
+} as any)
+const ApiLearnerActivitiesActivityIdSubmissionsRoute =
+  ApiLearnerActivitiesActivityIdSubmissionsRouteImport.update({
+    id: '/api/learner/activities/$activityId/submissions',
+    path: '/api/learner/activities/$activityId/submissions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiLearnerGoalsGoalIdArchiveRoute =
+  ApiLearnerGoalsGoalIdArchiveRouteImport.update({
+    id: '/archive',
+    path: '/archive',
+    getParentRoute: () => ApiLearnerGoalsGoalIdRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdDiagnosisRoute =
+  ApiLearnerGoalsGoalIdDiagnosisRouteImport.update({
+    id: '/diagnosis',
+    path: '/diagnosis',
+    getParentRoute: () => ApiLearnerGoalsGoalIdRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdDiagnosticRoute =
+  ApiLearnerGoalsGoalIdDiagnosticRouteImport.update({
+    id: '/diagnostic',
+    path: '/diagnostic',
+    getParentRoute: () => ApiLearnerGoalsGoalIdRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdMapRoute =
+  ApiLearnerGoalsGoalIdMapRouteImport.update({
+    id: '/map',
+    path: '/map',
+    getParentRoute: () => ApiLearnerGoalsGoalIdRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdSourcesRoute =
+  ApiLearnerGoalsGoalIdSourcesRouteImport.update({
+    id: '/sources',
+    path: '/sources',
+    getParentRoute: () => ApiLearnerGoalsGoalIdRoute,
+  } as any)
+const AppGoalsGoalIdModulesModuleIdRoute =
+  AppGoalsGoalIdModulesModuleIdRouteImport.update({
+    id: '/modules/$moduleId',
+    path: '/modules/$moduleId',
+    getParentRoute: () => AppGoalsGoalIdRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdDiagnosticCompleteRoute =
+  ApiLearnerGoalsGoalIdDiagnosticCompleteRouteImport.update({
+    id: '/complete',
+    path: '/complete',
+    getParentRoute: () => ApiLearnerGoalsGoalIdDiagnosticRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdDiagnosticMessagesRoute =
+  ApiLearnerGoalsGoalIdDiagnosticMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => ApiLearnerGoalsGoalIdDiagnosticRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdDiagnosticStartRoute =
+  ApiLearnerGoalsGoalIdDiagnosticStartRouteImport.update({
+    id: '/start',
+    path: '/start',
+    getParentRoute: () => ApiLearnerGoalsGoalIdDiagnosticRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdMapGenerateRoute =
+  ApiLearnerGoalsGoalIdMapGenerateRouteImport.update({
+    id: '/generate',
+    path: '/generate',
+    getParentRoute: () => ApiLearnerGoalsGoalIdMapRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdModulesModuleIdRoute =
+  ApiLearnerGoalsGoalIdModulesModuleIdRouteImport.update({
+    id: '/modules/$moduleId',
+    path: '/modules/$moduleId',
+    getParentRoute: () => ApiLearnerGoalsGoalIdRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdSourcesSourceIdRoute =
+  ApiLearnerGoalsGoalIdSourcesSourceIdRouteImport.update({
+    id: '/$sourceId',
+    path: '/$sourceId',
+    getParentRoute: () => ApiLearnerGoalsGoalIdSourcesRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdSourcesTextRoute =
+  ApiLearnerGoalsGoalIdSourcesTextRouteImport.update({
+    id: '/text',
+    path: '/text',
+    getParentRoute: () => ApiLearnerGoalsGoalIdSourcesRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdModulesModuleIdGenerateRoute =
+  ApiLearnerGoalsGoalIdModulesModuleIdGenerateRouteImport.update({
+    id: '/generate',
+    path: '/generate',
+    getParentRoute: () => ApiLearnerGoalsGoalIdModulesModuleIdRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdSourcesSourceIdProcessRoute =
+  ApiLearnerGoalsGoalIdSourcesSourceIdProcessRouteImport.update({
+    id: '/process',
+    path: '/process',
+    getParentRoute: () => ApiLearnerGoalsGoalIdSourcesSourceIdRoute,
+  } as any)
+const ApiLearnerGoalsGoalIdSourcesPdfPrepareRoute =
+  ApiLearnerGoalsGoalIdSourcesPdfPrepareRouteImport.update({
+    id: '/pdf/prepare',
+    path: '/pdf/prepare',
+    getParentRoute: () => ApiLearnerGoalsGoalIdSourcesRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
   '/api/health': typeof ApiHealthRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/app/': typeof AppIndexRoute
   '/api/ai/learning-navigator': typeof ApiAiLearningNavigatorRoute
+  '/api/learner/goals': typeof ApiLearnerGoalsRouteWithChildren
+  '/api/learner/profile': typeof ApiLearnerProfileRoute
   '/api/openapi/json': typeof ApiOpenapiJsonRoute
+  '/app/goals/$goalId': typeof AppGoalsGoalIdRouteWithChildren
+  '/api/learner/goals/$goalId': typeof ApiLearnerGoalsGoalIdRouteWithChildren
+  '/app/goals/$goalId/diagnosis': typeof AppGoalsGoalIdDiagnosisRoute
+  '/app/goals/$goalId/diagnostic': typeof AppGoalsGoalIdDiagnosticRoute
+  '/app/goals/$goalId/map': typeof AppGoalsGoalIdMapRoute
+  '/api/learner/activities/$activityId/submissions': typeof ApiLearnerActivitiesActivityIdSubmissionsRoute
+  '/api/learner/goals/$goalId/archive': typeof ApiLearnerGoalsGoalIdArchiveRoute
+  '/api/learner/goals/$goalId/diagnosis': typeof ApiLearnerGoalsGoalIdDiagnosisRoute
+  '/api/learner/goals/$goalId/diagnostic': typeof ApiLearnerGoalsGoalIdDiagnosticRouteWithChildren
+  '/api/learner/goals/$goalId/map': typeof ApiLearnerGoalsGoalIdMapRouteWithChildren
+  '/api/learner/goals/$goalId/sources': typeof ApiLearnerGoalsGoalIdSourcesRouteWithChildren
+  '/app/goals/$goalId/modules/$moduleId': typeof AppGoalsGoalIdModulesModuleIdRoute
+  '/api/learner/goals/$goalId/diagnostic/complete': typeof ApiLearnerGoalsGoalIdDiagnosticCompleteRoute
+  '/api/learner/goals/$goalId/diagnostic/messages': typeof ApiLearnerGoalsGoalIdDiagnosticMessagesRoute
+  '/api/learner/goals/$goalId/diagnostic/start': typeof ApiLearnerGoalsGoalIdDiagnosticStartRoute
+  '/api/learner/goals/$goalId/map/generate': typeof ApiLearnerGoalsGoalIdMapGenerateRoute
+  '/api/learner/goals/$goalId/modules/$moduleId': typeof ApiLearnerGoalsGoalIdModulesModuleIdRouteWithChildren
+  '/api/learner/goals/$goalId/sources/$sourceId': typeof ApiLearnerGoalsGoalIdSourcesSourceIdRouteWithChildren
+  '/api/learner/goals/$goalId/sources/text': typeof ApiLearnerGoalsGoalIdSourcesTextRoute
+  '/api/learner/goals/$goalId/modules/$moduleId/generate': typeof ApiLearnerGoalsGoalIdModulesModuleIdGenerateRoute
+  '/api/learner/goals/$goalId/sources/$sourceId/process': typeof ApiLearnerGoalsGoalIdSourcesSourceIdProcessRoute
+  '/api/learner/goals/$goalId/sources/pdf/prepare': typeof ApiLearnerGoalsGoalIdSourcesPdfPrepareRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
   '/api/health': typeof ApiHealthRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/app': typeof AppIndexRoute
   '/api/ai/learning-navigator': typeof ApiAiLearningNavigatorRoute
+  '/api/learner/goals': typeof ApiLearnerGoalsRouteWithChildren
+  '/api/learner/profile': typeof ApiLearnerProfileRoute
   '/api/openapi/json': typeof ApiOpenapiJsonRoute
+  '/app/goals/$goalId': typeof AppGoalsGoalIdRouteWithChildren
+  '/api/learner/goals/$goalId': typeof ApiLearnerGoalsGoalIdRouteWithChildren
+  '/app/goals/$goalId/diagnosis': typeof AppGoalsGoalIdDiagnosisRoute
+  '/app/goals/$goalId/diagnostic': typeof AppGoalsGoalIdDiagnosticRoute
+  '/app/goals/$goalId/map': typeof AppGoalsGoalIdMapRoute
+  '/api/learner/activities/$activityId/submissions': typeof ApiLearnerActivitiesActivityIdSubmissionsRoute
+  '/api/learner/goals/$goalId/archive': typeof ApiLearnerGoalsGoalIdArchiveRoute
+  '/api/learner/goals/$goalId/diagnosis': typeof ApiLearnerGoalsGoalIdDiagnosisRoute
+  '/api/learner/goals/$goalId/diagnostic': typeof ApiLearnerGoalsGoalIdDiagnosticRouteWithChildren
+  '/api/learner/goals/$goalId/map': typeof ApiLearnerGoalsGoalIdMapRouteWithChildren
+  '/api/learner/goals/$goalId/sources': typeof ApiLearnerGoalsGoalIdSourcesRouteWithChildren
+  '/app/goals/$goalId/modules/$moduleId': typeof AppGoalsGoalIdModulesModuleIdRoute
+  '/api/learner/goals/$goalId/diagnostic/complete': typeof ApiLearnerGoalsGoalIdDiagnosticCompleteRoute
+  '/api/learner/goals/$goalId/diagnostic/messages': typeof ApiLearnerGoalsGoalIdDiagnosticMessagesRoute
+  '/api/learner/goals/$goalId/diagnostic/start': typeof ApiLearnerGoalsGoalIdDiagnosticStartRoute
+  '/api/learner/goals/$goalId/map/generate': typeof ApiLearnerGoalsGoalIdMapGenerateRoute
+  '/api/learner/goals/$goalId/modules/$moduleId': typeof ApiLearnerGoalsGoalIdModulesModuleIdRouteWithChildren
+  '/api/learner/goals/$goalId/sources/$sourceId': typeof ApiLearnerGoalsGoalIdSourcesSourceIdRouteWithChildren
+  '/api/learner/goals/$goalId/sources/text': typeof ApiLearnerGoalsGoalIdSourcesTextRoute
+  '/api/learner/goals/$goalId/modules/$moduleId/generate': typeof ApiLearnerGoalsGoalIdModulesModuleIdGenerateRoute
+  '/api/learner/goals/$goalId/sources/$sourceId/process': typeof ApiLearnerGoalsGoalIdSourcesSourceIdProcessRoute
+  '/api/learner/goals/$goalId/sources/pdf/prepare': typeof ApiLearnerGoalsGoalIdSourcesPdfPrepareRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
   '/api/health': typeof ApiHealthRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/app/': typeof AppIndexRoute
   '/api/ai/learning-navigator': typeof ApiAiLearningNavigatorRoute
+  '/api/learner/goals': typeof ApiLearnerGoalsRouteWithChildren
+  '/api/learner/profile': typeof ApiLearnerProfileRoute
   '/api/openapi/json': typeof ApiOpenapiJsonRoute
+  '/app/goals/$goalId': typeof AppGoalsGoalIdRouteWithChildren
+  '/api/learner/goals/$goalId': typeof ApiLearnerGoalsGoalIdRouteWithChildren
+  '/app/goals/$goalId/diagnosis': typeof AppGoalsGoalIdDiagnosisRoute
+  '/app/goals/$goalId/diagnostic': typeof AppGoalsGoalIdDiagnosticRoute
+  '/app/goals/$goalId/map': typeof AppGoalsGoalIdMapRoute
+  '/api/learner/activities/$activityId/submissions': typeof ApiLearnerActivitiesActivityIdSubmissionsRoute
+  '/api/learner/goals/$goalId/archive': typeof ApiLearnerGoalsGoalIdArchiveRoute
+  '/api/learner/goals/$goalId/diagnosis': typeof ApiLearnerGoalsGoalIdDiagnosisRoute
+  '/api/learner/goals/$goalId/diagnostic': typeof ApiLearnerGoalsGoalIdDiagnosticRouteWithChildren
+  '/api/learner/goals/$goalId/map': typeof ApiLearnerGoalsGoalIdMapRouteWithChildren
+  '/api/learner/goals/$goalId/sources': typeof ApiLearnerGoalsGoalIdSourcesRouteWithChildren
+  '/app/goals/$goalId/modules/$moduleId': typeof AppGoalsGoalIdModulesModuleIdRoute
+  '/api/learner/goals/$goalId/diagnostic/complete': typeof ApiLearnerGoalsGoalIdDiagnosticCompleteRoute
+  '/api/learner/goals/$goalId/diagnostic/messages': typeof ApiLearnerGoalsGoalIdDiagnosticMessagesRoute
+  '/api/learner/goals/$goalId/diagnostic/start': typeof ApiLearnerGoalsGoalIdDiagnosticStartRoute
+  '/api/learner/goals/$goalId/map/generate': typeof ApiLearnerGoalsGoalIdMapGenerateRoute
+  '/api/learner/goals/$goalId/modules/$moduleId': typeof ApiLearnerGoalsGoalIdModulesModuleIdRouteWithChildren
+  '/api/learner/goals/$goalId/sources/$sourceId': typeof ApiLearnerGoalsGoalIdSourcesSourceIdRouteWithChildren
+  '/api/learner/goals/$goalId/sources/text': typeof ApiLearnerGoalsGoalIdSourcesTextRoute
+  '/api/learner/goals/$goalId/modules/$moduleId/generate': typeof ApiLearnerGoalsGoalIdModulesModuleIdGenerateRoute
+  '/api/learner/goals/$goalId/sources/$sourceId/process': typeof ApiLearnerGoalsGoalIdSourcesSourceIdProcessRoute
+  '/api/learner/goals/$goalId/sources/pdf/prepare': typeof ApiLearnerGoalsGoalIdSourcesPdfPrepareRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/app'
     | '/signin'
     | '/signup'
     | '/api/health'
+    | '/auth/callback'
+    | '/app/'
     | '/api/ai/learning-navigator'
+    | '/api/learner/goals'
+    | '/api/learner/profile'
     | '/api/openapi/json'
+    | '/app/goals/$goalId'
+    | '/api/learner/goals/$goalId'
+    | '/app/goals/$goalId/diagnosis'
+    | '/app/goals/$goalId/diagnostic'
+    | '/app/goals/$goalId/map'
+    | '/api/learner/activities/$activityId/submissions'
+    | '/api/learner/goals/$goalId/archive'
+    | '/api/learner/goals/$goalId/diagnosis'
+    | '/api/learner/goals/$goalId/diagnostic'
+    | '/api/learner/goals/$goalId/map'
+    | '/api/learner/goals/$goalId/sources'
+    | '/app/goals/$goalId/modules/$moduleId'
+    | '/api/learner/goals/$goalId/diagnostic/complete'
+    | '/api/learner/goals/$goalId/diagnostic/messages'
+    | '/api/learner/goals/$goalId/diagnostic/start'
+    | '/api/learner/goals/$goalId/map/generate'
+    | '/api/learner/goals/$goalId/modules/$moduleId'
+    | '/api/learner/goals/$goalId/sources/$sourceId'
+    | '/api/learner/goals/$goalId/sources/text'
+    | '/api/learner/goals/$goalId/modules/$moduleId/generate'
+    | '/api/learner/goals/$goalId/sources/$sourceId/process'
+    | '/api/learner/goals/$goalId/sources/pdf/prepare'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/signin'
     | '/signup'
     | '/api/health'
+    | '/auth/callback'
+    | '/app'
     | '/api/ai/learning-navigator'
+    | '/api/learner/goals'
+    | '/api/learner/profile'
     | '/api/openapi/json'
+    | '/app/goals/$goalId'
+    | '/api/learner/goals/$goalId'
+    | '/app/goals/$goalId/diagnosis'
+    | '/app/goals/$goalId/diagnostic'
+    | '/app/goals/$goalId/map'
+    | '/api/learner/activities/$activityId/submissions'
+    | '/api/learner/goals/$goalId/archive'
+    | '/api/learner/goals/$goalId/diagnosis'
+    | '/api/learner/goals/$goalId/diagnostic'
+    | '/api/learner/goals/$goalId/map'
+    | '/api/learner/goals/$goalId/sources'
+    | '/app/goals/$goalId/modules/$moduleId'
+    | '/api/learner/goals/$goalId/diagnostic/complete'
+    | '/api/learner/goals/$goalId/diagnostic/messages'
+    | '/api/learner/goals/$goalId/diagnostic/start'
+    | '/api/learner/goals/$goalId/map/generate'
+    | '/api/learner/goals/$goalId/modules/$moduleId'
+    | '/api/learner/goals/$goalId/sources/$sourceId'
+    | '/api/learner/goals/$goalId/sources/text'
+    | '/api/learner/goals/$goalId/modules/$moduleId/generate'
+    | '/api/learner/goals/$goalId/sources/$sourceId/process'
+    | '/api/learner/goals/$goalId/sources/pdf/prepare'
   id:
     | '__root__'
     | '/'
+    | '/app'
     | '/signin'
     | '/signup'
     | '/api/health'
+    | '/auth/callback'
+    | '/app/'
     | '/api/ai/learning-navigator'
+    | '/api/learner/goals'
+    | '/api/learner/profile'
     | '/api/openapi/json'
+    | '/app/goals/$goalId'
+    | '/api/learner/goals/$goalId'
+    | '/app/goals/$goalId/diagnosis'
+    | '/app/goals/$goalId/diagnostic'
+    | '/app/goals/$goalId/map'
+    | '/api/learner/activities/$activityId/submissions'
+    | '/api/learner/goals/$goalId/archive'
+    | '/api/learner/goals/$goalId/diagnosis'
+    | '/api/learner/goals/$goalId/diagnostic'
+    | '/api/learner/goals/$goalId/map'
+    | '/api/learner/goals/$goalId/sources'
+    | '/app/goals/$goalId/modules/$moduleId'
+    | '/api/learner/goals/$goalId/diagnostic/complete'
+    | '/api/learner/goals/$goalId/diagnostic/messages'
+    | '/api/learner/goals/$goalId/diagnostic/start'
+    | '/api/learner/goals/$goalId/map/generate'
+    | '/api/learner/goals/$goalId/modules/$moduleId'
+    | '/api/learner/goals/$goalId/sources/$sourceId'
+    | '/api/learner/goals/$goalId/sources/text'
+    | '/api/learner/goals/$goalId/modules/$moduleId/generate'
+    | '/api/learner/goals/$goalId/sources/$sourceId/process'
+    | '/api/learner/goals/$goalId/sources/pdf/prepare'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
   SigninRoute: typeof SigninRoute
   SignupRoute: typeof SignupRoute
   ApiHealthRoute: typeof ApiHealthRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
   ApiAiLearningNavigatorRoute: typeof ApiAiLearningNavigatorRoute
+  ApiLearnerGoalsRoute: typeof ApiLearnerGoalsRouteWithChildren
+  ApiLearnerProfileRoute: typeof ApiLearnerProfileRoute
   ApiOpenapiJsonRoute: typeof ApiOpenapiJsonRoute
+  ApiLearnerActivitiesActivityIdSubmissionsRoute: typeof ApiLearnerActivitiesActivityIdSubmissionsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -115,6 +460,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signin': {
@@ -138,11 +490,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/ai/learning-navigator': {
       id: '/api/ai/learning-navigator'
       path: '/api/ai/learning-navigator'
       fullPath: '/api/ai/learning-navigator'
       preLoaderRoute: typeof ApiAiLearningNavigatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/learner/goals': {
+      id: '/api/learner/goals'
+      path: '/api/learner/goals'
+      fullPath: '/api/learner/goals'
+      preLoaderRoute: typeof ApiLearnerGoalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/learner/profile': {
+      id: '/api/learner/profile'
+      path: '/api/learner/profile'
+      fullPath: '/api/learner/profile'
+      preLoaderRoute: typeof ApiLearnerProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/openapi/json': {
@@ -152,16 +532,331 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiOpenapiJsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/goals/$goalId': {
+      id: '/app/goals/$goalId'
+      path: '/goals/$goalId'
+      fullPath: '/app/goals/$goalId'
+      preLoaderRoute: typeof AppGoalsGoalIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/api/learner/goals/$goalId': {
+      id: '/api/learner/goals/$goalId'
+      path: '/$goalId'
+      fullPath: '/api/learner/goals/$goalId'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdRouteImport
+      parentRoute: typeof ApiLearnerGoalsRoute
+    }
+    '/app/goals/$goalId/diagnosis': {
+      id: '/app/goals/$goalId/diagnosis'
+      path: '/diagnosis'
+      fullPath: '/app/goals/$goalId/diagnosis'
+      preLoaderRoute: typeof AppGoalsGoalIdDiagnosisRouteImport
+      parentRoute: typeof AppGoalsGoalIdRoute
+    }
+    '/app/goals/$goalId/diagnostic': {
+      id: '/app/goals/$goalId/diagnostic'
+      path: '/diagnostic'
+      fullPath: '/app/goals/$goalId/diagnostic'
+      preLoaderRoute: typeof AppGoalsGoalIdDiagnosticRouteImport
+      parentRoute: typeof AppGoalsGoalIdRoute
+    }
+    '/app/goals/$goalId/map': {
+      id: '/app/goals/$goalId/map'
+      path: '/map'
+      fullPath: '/app/goals/$goalId/map'
+      preLoaderRoute: typeof AppGoalsGoalIdMapRouteImport
+      parentRoute: typeof AppGoalsGoalIdRoute
+    }
+    '/api/learner/activities/$activityId/submissions': {
+      id: '/api/learner/activities/$activityId/submissions'
+      path: '/api/learner/activities/$activityId/submissions'
+      fullPath: '/api/learner/activities/$activityId/submissions'
+      preLoaderRoute: typeof ApiLearnerActivitiesActivityIdSubmissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/learner/goals/$goalId/archive': {
+      id: '/api/learner/goals/$goalId/archive'
+      path: '/archive'
+      fullPath: '/api/learner/goals/$goalId/archive'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdArchiveRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdRoute
+    }
+    '/api/learner/goals/$goalId/diagnosis': {
+      id: '/api/learner/goals/$goalId/diagnosis'
+      path: '/diagnosis'
+      fullPath: '/api/learner/goals/$goalId/diagnosis'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdDiagnosisRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdRoute
+    }
+    '/api/learner/goals/$goalId/diagnostic': {
+      id: '/api/learner/goals/$goalId/diagnostic'
+      path: '/diagnostic'
+      fullPath: '/api/learner/goals/$goalId/diagnostic'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdDiagnosticRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdRoute
+    }
+    '/api/learner/goals/$goalId/map': {
+      id: '/api/learner/goals/$goalId/map'
+      path: '/map'
+      fullPath: '/api/learner/goals/$goalId/map'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdMapRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdRoute
+    }
+    '/api/learner/goals/$goalId/sources': {
+      id: '/api/learner/goals/$goalId/sources'
+      path: '/sources'
+      fullPath: '/api/learner/goals/$goalId/sources'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdSourcesRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdRoute
+    }
+    '/app/goals/$goalId/modules/$moduleId': {
+      id: '/app/goals/$goalId/modules/$moduleId'
+      path: '/modules/$moduleId'
+      fullPath: '/app/goals/$goalId/modules/$moduleId'
+      preLoaderRoute: typeof AppGoalsGoalIdModulesModuleIdRouteImport
+      parentRoute: typeof AppGoalsGoalIdRoute
+    }
+    '/api/learner/goals/$goalId/diagnostic/complete': {
+      id: '/api/learner/goals/$goalId/diagnostic/complete'
+      path: '/complete'
+      fullPath: '/api/learner/goals/$goalId/diagnostic/complete'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdDiagnosticCompleteRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdDiagnosticRoute
+    }
+    '/api/learner/goals/$goalId/diagnostic/messages': {
+      id: '/api/learner/goals/$goalId/diagnostic/messages'
+      path: '/messages'
+      fullPath: '/api/learner/goals/$goalId/diagnostic/messages'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdDiagnosticMessagesRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdDiagnosticRoute
+    }
+    '/api/learner/goals/$goalId/diagnostic/start': {
+      id: '/api/learner/goals/$goalId/diagnostic/start'
+      path: '/start'
+      fullPath: '/api/learner/goals/$goalId/diagnostic/start'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdDiagnosticStartRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdDiagnosticRoute
+    }
+    '/api/learner/goals/$goalId/map/generate': {
+      id: '/api/learner/goals/$goalId/map/generate'
+      path: '/generate'
+      fullPath: '/api/learner/goals/$goalId/map/generate'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdMapGenerateRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdMapRoute
+    }
+    '/api/learner/goals/$goalId/modules/$moduleId': {
+      id: '/api/learner/goals/$goalId/modules/$moduleId'
+      path: '/modules/$moduleId'
+      fullPath: '/api/learner/goals/$goalId/modules/$moduleId'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdModulesModuleIdRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdRoute
+    }
+    '/api/learner/goals/$goalId/sources/$sourceId': {
+      id: '/api/learner/goals/$goalId/sources/$sourceId'
+      path: '/$sourceId'
+      fullPath: '/api/learner/goals/$goalId/sources/$sourceId'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdSourcesSourceIdRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdSourcesRoute
+    }
+    '/api/learner/goals/$goalId/sources/text': {
+      id: '/api/learner/goals/$goalId/sources/text'
+      path: '/text'
+      fullPath: '/api/learner/goals/$goalId/sources/text'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdSourcesTextRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdSourcesRoute
+    }
+    '/api/learner/goals/$goalId/modules/$moduleId/generate': {
+      id: '/api/learner/goals/$goalId/modules/$moduleId/generate'
+      path: '/generate'
+      fullPath: '/api/learner/goals/$goalId/modules/$moduleId/generate'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdModulesModuleIdGenerateRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdModulesModuleIdRoute
+    }
+    '/api/learner/goals/$goalId/sources/$sourceId/process': {
+      id: '/api/learner/goals/$goalId/sources/$sourceId/process'
+      path: '/process'
+      fullPath: '/api/learner/goals/$goalId/sources/$sourceId/process'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdSourcesSourceIdProcessRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdSourcesSourceIdRoute
+    }
+    '/api/learner/goals/$goalId/sources/pdf/prepare': {
+      id: '/api/learner/goals/$goalId/sources/pdf/prepare'
+      path: '/pdf/prepare'
+      fullPath: '/api/learner/goals/$goalId/sources/pdf/prepare'
+      preLoaderRoute: typeof ApiLearnerGoalsGoalIdSourcesPdfPrepareRouteImport
+      parentRoute: typeof ApiLearnerGoalsGoalIdSourcesRoute
+    }
   }
 }
 
+interface AppGoalsGoalIdRouteChildren {
+  AppGoalsGoalIdDiagnosisRoute: typeof AppGoalsGoalIdDiagnosisRoute
+  AppGoalsGoalIdDiagnosticRoute: typeof AppGoalsGoalIdDiagnosticRoute
+  AppGoalsGoalIdMapRoute: typeof AppGoalsGoalIdMapRoute
+  AppGoalsGoalIdModulesModuleIdRoute: typeof AppGoalsGoalIdModulesModuleIdRoute
+}
+
+const AppGoalsGoalIdRouteChildren: AppGoalsGoalIdRouteChildren = {
+  AppGoalsGoalIdDiagnosisRoute: AppGoalsGoalIdDiagnosisRoute,
+  AppGoalsGoalIdDiagnosticRoute: AppGoalsGoalIdDiagnosticRoute,
+  AppGoalsGoalIdMapRoute: AppGoalsGoalIdMapRoute,
+  AppGoalsGoalIdModulesModuleIdRoute: AppGoalsGoalIdModulesModuleIdRoute,
+}
+
+const AppGoalsGoalIdRouteWithChildren = AppGoalsGoalIdRoute._addFileChildren(
+  AppGoalsGoalIdRouteChildren,
+)
+
+interface AppRouteChildren {
+  AppIndexRoute: typeof AppIndexRoute
+  AppGoalsGoalIdRoute: typeof AppGoalsGoalIdRouteWithChildren
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppIndexRoute: AppIndexRoute,
+  AppGoalsGoalIdRoute: AppGoalsGoalIdRouteWithChildren,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
+interface ApiLearnerGoalsGoalIdDiagnosticRouteChildren {
+  ApiLearnerGoalsGoalIdDiagnosticCompleteRoute: typeof ApiLearnerGoalsGoalIdDiagnosticCompleteRoute
+  ApiLearnerGoalsGoalIdDiagnosticMessagesRoute: typeof ApiLearnerGoalsGoalIdDiagnosticMessagesRoute
+  ApiLearnerGoalsGoalIdDiagnosticStartRoute: typeof ApiLearnerGoalsGoalIdDiagnosticStartRoute
+}
+
+const ApiLearnerGoalsGoalIdDiagnosticRouteChildren: ApiLearnerGoalsGoalIdDiagnosticRouteChildren =
+  {
+    ApiLearnerGoalsGoalIdDiagnosticCompleteRoute:
+      ApiLearnerGoalsGoalIdDiagnosticCompleteRoute,
+    ApiLearnerGoalsGoalIdDiagnosticMessagesRoute:
+      ApiLearnerGoalsGoalIdDiagnosticMessagesRoute,
+    ApiLearnerGoalsGoalIdDiagnosticStartRoute:
+      ApiLearnerGoalsGoalIdDiagnosticStartRoute,
+  }
+
+const ApiLearnerGoalsGoalIdDiagnosticRouteWithChildren =
+  ApiLearnerGoalsGoalIdDiagnosticRoute._addFileChildren(
+    ApiLearnerGoalsGoalIdDiagnosticRouteChildren,
+  )
+
+interface ApiLearnerGoalsGoalIdMapRouteChildren {
+  ApiLearnerGoalsGoalIdMapGenerateRoute: typeof ApiLearnerGoalsGoalIdMapGenerateRoute
+}
+
+const ApiLearnerGoalsGoalIdMapRouteChildren: ApiLearnerGoalsGoalIdMapRouteChildren =
+  {
+    ApiLearnerGoalsGoalIdMapGenerateRoute:
+      ApiLearnerGoalsGoalIdMapGenerateRoute,
+  }
+
+const ApiLearnerGoalsGoalIdMapRouteWithChildren =
+  ApiLearnerGoalsGoalIdMapRoute._addFileChildren(
+    ApiLearnerGoalsGoalIdMapRouteChildren,
+  )
+
+interface ApiLearnerGoalsGoalIdSourcesSourceIdRouteChildren {
+  ApiLearnerGoalsGoalIdSourcesSourceIdProcessRoute: typeof ApiLearnerGoalsGoalIdSourcesSourceIdProcessRoute
+}
+
+const ApiLearnerGoalsGoalIdSourcesSourceIdRouteChildren: ApiLearnerGoalsGoalIdSourcesSourceIdRouteChildren =
+  {
+    ApiLearnerGoalsGoalIdSourcesSourceIdProcessRoute:
+      ApiLearnerGoalsGoalIdSourcesSourceIdProcessRoute,
+  }
+
+const ApiLearnerGoalsGoalIdSourcesSourceIdRouteWithChildren =
+  ApiLearnerGoalsGoalIdSourcesSourceIdRoute._addFileChildren(
+    ApiLearnerGoalsGoalIdSourcesSourceIdRouteChildren,
+  )
+
+interface ApiLearnerGoalsGoalIdSourcesRouteChildren {
+  ApiLearnerGoalsGoalIdSourcesSourceIdRoute: typeof ApiLearnerGoalsGoalIdSourcesSourceIdRouteWithChildren
+  ApiLearnerGoalsGoalIdSourcesTextRoute: typeof ApiLearnerGoalsGoalIdSourcesTextRoute
+  ApiLearnerGoalsGoalIdSourcesPdfPrepareRoute: typeof ApiLearnerGoalsGoalIdSourcesPdfPrepareRoute
+}
+
+const ApiLearnerGoalsGoalIdSourcesRouteChildren: ApiLearnerGoalsGoalIdSourcesRouteChildren =
+  {
+    ApiLearnerGoalsGoalIdSourcesSourceIdRoute:
+      ApiLearnerGoalsGoalIdSourcesSourceIdRouteWithChildren,
+    ApiLearnerGoalsGoalIdSourcesTextRoute:
+      ApiLearnerGoalsGoalIdSourcesTextRoute,
+    ApiLearnerGoalsGoalIdSourcesPdfPrepareRoute:
+      ApiLearnerGoalsGoalIdSourcesPdfPrepareRoute,
+  }
+
+const ApiLearnerGoalsGoalIdSourcesRouteWithChildren =
+  ApiLearnerGoalsGoalIdSourcesRoute._addFileChildren(
+    ApiLearnerGoalsGoalIdSourcesRouteChildren,
+  )
+
+interface ApiLearnerGoalsGoalIdModulesModuleIdRouteChildren {
+  ApiLearnerGoalsGoalIdModulesModuleIdGenerateRoute: typeof ApiLearnerGoalsGoalIdModulesModuleIdGenerateRoute
+}
+
+const ApiLearnerGoalsGoalIdModulesModuleIdRouteChildren: ApiLearnerGoalsGoalIdModulesModuleIdRouteChildren =
+  {
+    ApiLearnerGoalsGoalIdModulesModuleIdGenerateRoute:
+      ApiLearnerGoalsGoalIdModulesModuleIdGenerateRoute,
+  }
+
+const ApiLearnerGoalsGoalIdModulesModuleIdRouteWithChildren =
+  ApiLearnerGoalsGoalIdModulesModuleIdRoute._addFileChildren(
+    ApiLearnerGoalsGoalIdModulesModuleIdRouteChildren,
+  )
+
+interface ApiLearnerGoalsGoalIdRouteChildren {
+  ApiLearnerGoalsGoalIdArchiveRoute: typeof ApiLearnerGoalsGoalIdArchiveRoute
+  ApiLearnerGoalsGoalIdDiagnosisRoute: typeof ApiLearnerGoalsGoalIdDiagnosisRoute
+  ApiLearnerGoalsGoalIdDiagnosticRoute: typeof ApiLearnerGoalsGoalIdDiagnosticRouteWithChildren
+  ApiLearnerGoalsGoalIdMapRoute: typeof ApiLearnerGoalsGoalIdMapRouteWithChildren
+  ApiLearnerGoalsGoalIdSourcesRoute: typeof ApiLearnerGoalsGoalIdSourcesRouteWithChildren
+  ApiLearnerGoalsGoalIdModulesModuleIdRoute: typeof ApiLearnerGoalsGoalIdModulesModuleIdRouteWithChildren
+}
+
+const ApiLearnerGoalsGoalIdRouteChildren: ApiLearnerGoalsGoalIdRouteChildren = {
+  ApiLearnerGoalsGoalIdArchiveRoute: ApiLearnerGoalsGoalIdArchiveRoute,
+  ApiLearnerGoalsGoalIdDiagnosisRoute: ApiLearnerGoalsGoalIdDiagnosisRoute,
+  ApiLearnerGoalsGoalIdDiagnosticRoute:
+    ApiLearnerGoalsGoalIdDiagnosticRouteWithChildren,
+  ApiLearnerGoalsGoalIdMapRoute: ApiLearnerGoalsGoalIdMapRouteWithChildren,
+  ApiLearnerGoalsGoalIdSourcesRoute:
+    ApiLearnerGoalsGoalIdSourcesRouteWithChildren,
+  ApiLearnerGoalsGoalIdModulesModuleIdRoute:
+    ApiLearnerGoalsGoalIdModulesModuleIdRouteWithChildren,
+}
+
+const ApiLearnerGoalsGoalIdRouteWithChildren =
+  ApiLearnerGoalsGoalIdRoute._addFileChildren(
+    ApiLearnerGoalsGoalIdRouteChildren,
+  )
+
+interface ApiLearnerGoalsRouteChildren {
+  ApiLearnerGoalsGoalIdRoute: typeof ApiLearnerGoalsGoalIdRouteWithChildren
+}
+
+const ApiLearnerGoalsRouteChildren: ApiLearnerGoalsRouteChildren = {
+  ApiLearnerGoalsGoalIdRoute: ApiLearnerGoalsGoalIdRouteWithChildren,
+}
+
+const ApiLearnerGoalsRouteWithChildren = ApiLearnerGoalsRoute._addFileChildren(
+  ApiLearnerGoalsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
   SigninRoute: SigninRoute,
   SignupRoute: SignupRoute,
   ApiHealthRoute: ApiHealthRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
   ApiAiLearningNavigatorRoute: ApiAiLearningNavigatorRoute,
+  ApiLearnerGoalsRoute: ApiLearnerGoalsRouteWithChildren,
+  ApiLearnerProfileRoute: ApiLearnerProfileRoute,
   ApiOpenapiJsonRoute: ApiOpenapiJsonRoute,
+  ApiLearnerActivitiesActivityIdSubmissionsRoute:
+    ApiLearnerActivitiesActivityIdSubmissionsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

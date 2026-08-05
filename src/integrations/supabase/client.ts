@@ -17,7 +17,8 @@ export function getSupabaseBrowserClient() {
       env.VITE_SUPABASE_PUBLISHABLE_KEY as string,
       {
         auth: {
-          flowType: 'implicit',
+          detectSessionInUrl: false,
+          flowType: 'pkce',
         },
       },
     )

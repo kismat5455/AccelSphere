@@ -1,12 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import {
-  deleteCookie,
-  getCookies,
-  setCookie,
-} from '@tanstack/react-start/server'
-import { hasSupabaseConfig } from '#/lib/env'
 import { hasMastraConfig } from '#/lib/env.server'
-import { createSupabaseServerClient } from '#/integrations/supabase/server'
+import { authenticateSupabaseRequest } from '#/lib/auth/server'
 import { logRequest } from '#/lib/observability/logging'
 import { enforceAiRateLimit } from '#/lib/server/rate-limit'
 import { learningNavigatorAgent } from '#/mastra'
@@ -37,21 +31,12 @@ export const Route = createFileRoute('/api/ai/learning-navigator')({
 })
 
 async function authenticateSupabaseUser() {
-  if (!hasSupabaseConfig()) {
-    return { status: 'unavailable' as const }
-  }
+  const authentication = await authenticateSupabaseRequest()
 
-  const supabase = createSupabaseServerClient({
-    getAll: () =>
-      Object.entries(getCookies()).map(([name, value]) => ({ name, value })),
-    set: (name, value, options) => setCookie(name, value, options),
-    remove: (name, options) => deleteCookie(name, options),
-  })
-  const { data } = await supabase.auth.getUser()
-
-  if (!data.user) {
-    return { status: 'unauthorized' as const }
-  }
-
-  return { status: 'authenticated' as const, userId: data.user.id }
+  return authentication.status === 'authenticated'
+    ? {
+        status: 'authenticated' as const,
+        userId: authentication.user.id,
+      }
+    : authentication
 }

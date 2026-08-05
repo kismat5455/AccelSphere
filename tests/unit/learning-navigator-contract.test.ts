@@ -5,7 +5,7 @@ import { createOpenApiDocument } from '../../src/contracts/openapi'
 describe('learning navigator request schema', () => {
   test('registers the endpoint in OpenAPI', () => {
     expect(
-      createOpenApiDocument().paths['/api/ai/learning-navigator']?.post,
+      createOpenApiDocument().paths['/api/ai/learning-navigator'].post,
     ).toBeDefined()
   })
 

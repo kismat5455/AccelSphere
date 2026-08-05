@@ -8,5 +8,353 @@ datasource db {
   provider = "postgresql"
 }
 
-// Add application models here, then create a migration with:
-// npm run prisma:migrate:create -- --name init
+enum GoalStatus {
+  DRAFT
+  CONTEXT_GATHERING
+  DIAGNOSING
+  MAP_GENERATING
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+enum SourceKind {
+  TEXT
+  PDF
+}
+
+enum SourceStatus {
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum SourceFailureCode {
+  INVALID_PDF
+  ENCRYPTED_PDF
+  IMAGE_ONLY
+  TOO_LARGE
+  EXTRACTION_FAILED
+}
+
+enum DiagnosticStatus {
+  ACTIVE
+  READY
+  COMPLETED
+  ABANDONED
+}
+
+enum DiagnosticRole {
+  USER
+  ASSISTANT
+}
+
+enum FindingKind {
+  STRENGTH
+  SURFACE_GAP
+  PREREQUISITE
+  ROOT_CAUSE
+  UNCERTAINTY
+}
+
+enum LearningMapStatus {
+  GENERATING
+  READY
+  FAILED
+  SUPERSEDED
+}
+
+enum MapNodeType {
+  CURRENT
+  STRENGTH
+  PREREQUISITE
+  GAP
+  STEP
+  GOAL
+}
+
+enum MapNodeStatus {
+  MASTERED
+  READY
+  LOCKED
+  OPTIONAL
+  TARGET
+}
+
+enum MapEdgeRelation {
+  PREREQUISITE
+  UNLOCKS
+}
+
+enum ModuleStatus {
+  GENERATING
+  READY
+  FAILED
+  COMPLETED
+}
+
+enum ActivityType {
+  EXERCISE
+  PROJECT
+  REFLECTION
+  TEACH_BACK
+}
+
+enum SubmissionResult {
+  PENDING
+  NEEDS_WORK
+  DEMONSTRATED
+  FAILED
+}
+
+model LearnerProfile {
+  userId                String         @id @map("user_id") @db.Uuid
+  displayName           String         @map("display_name")
+  experienceSummary     String?        @map("experience_summary")
+  weeklyMinutes         Int?           @map("weekly_minutes")
+  explanationPreference String?        @map("explanation_preference")
+  constraints           String?
+  profileVersion        Int            @default(1) @map("profile_version")
+  createdAt             DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt             DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+  goals                 LearningGoal[]
+
+  @@map("learner_profiles")
+}
+
+model LearningGoal {
+  id                 String              @id @default(uuid()) @db.Uuid
+  userId             String              @map("user_id") @db.Uuid
+  originalStatement  String              @map("original_statement")
+  title              String
+  successOutcome     String              @map("success_outcome")
+  motivation         String?
+  targetDate         DateTime?           @map("target_date") @db.Date
+  weeklyMinutes      Int?                @map("weekly_minutes")
+  currentContext     String?             @map("current_context")
+  status             GoalStatus          @default(DRAFT)
+  version            Int                 @default(1)
+  createdAt          DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
+  learner            LearnerProfile      @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  sources            LearningSource[]
+  diagnosticSessions DiagnosticSession[]
+  findings           DiagnosisFinding[]
+  maps               LearningMap[]
+  modules            LearningModule[]
+
+  @@index([userId, status, updatedAt(sort: Desc)])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("learning_goals")
+}
+
+model LearningSource {
+  id               String             @id @default(uuid()) @db.Uuid
+  goalId           String             @map("goal_id") @db.Uuid
+  userId           String             @map("user_id") @db.Uuid
+  kind             SourceKind
+  status           SourceStatus       @default(PROCESSING)
+  title            String
+  originalFilename String?            @map("original_filename")
+  mimeType         String?            @map("mime_type")
+  storagePath      String?            @unique @map("storage_path")
+  sizeBytes        Int?               @map("size_bytes")
+  textContent      String?            @map("text_content")
+  extractedText    String?            @map("extracted_text")
+  pageCount        Int?               @map("page_count")
+  failureCode      SourceFailureCode? @map("failure_code")
+  failureMessage   String?            @map("failure_message")
+  processedAt      DateTime?          @map("processed_at") @db.Timestamptz(3)
+  createdAt        DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+  goal             LearningGoal       @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
+  @@index([goalId, createdAt(sort: Desc)])
+  @@index([userId, status])
+  @@map("learning_sources")
+}
+
+model DiagnosticSession {
+  id                String              @id @default(uuid()) @db.Uuid
+  goalId            String              @map("goal_id") @db.Uuid
+  userId            String              @map("user_id") @db.Uuid
+  status            DiagnosticStatus    @default(ACTIVE)
+  questionCount     Int                 @default(0) @map("question_count") @db.SmallInt
+  uncertaintyScore  Int                 @default(100) @map("uncertainty_score") @db.SmallInt
+  initialHypothesis Json?               @map("initial_hypothesis")
+  diagnosisSummary  String?             @map("diagnosis_summary")
+  coverage          Json                @default("{}")
+  version           Int                 @default(1)
+  promptVersion     String              @map("prompt_version")
+  startedAt         DateTime            @default(now()) @map("started_at") @db.Timestamptz(3)
+  completedAt       DateTime?           @map("completed_at") @db.Timestamptz(3)
+  createdAt         DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
+  goal              LearningGoal        @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  messages          DiagnosticMessage[]
+
+  @@index([goalId, status])
+  @@index([userId, updatedAt(sort: Desc)])
+  @@map("diagnostic_sessions")
+}
+
+model DiagnosticMessage {
+  id             String            @id @default(uuid()) @db.Uuid
+  sessionId      String            @map("session_id") @db.Uuid
+  userId         String            @map("user_id") @db.Uuid
+  sequence       Int
+  role           DiagnosticRole
+  content        String
+  questionIntent String?           @map("question_intent")
+  idempotencyKey String?           @map("idempotency_key")
+  createdAt      DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  session        DiagnosticSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, sequence])
+  @@unique([sessionId, idempotencyKey])
+  @@index([userId, createdAt])
+  @@map("diagnostic_messages")
+}
+
+model DiagnosisFinding {
+  id                String             @id @default(uuid()) @db.Uuid
+  goalId            String             @map("goal_id") @db.Uuid
+  userId            String             @map("user_id") @db.Uuid
+  kind              FindingKind
+  conceptKey        String             @map("concept_key")
+  label             String
+  explanation       String
+  confidence        Int                @db.SmallInt
+  importance        Int                @db.SmallInt
+  evidenceRefs      Json               @default("[]") @map("evidence_refs")
+  causedByFindingId String?            @map("caused_by_finding_id") @db.Uuid
+  createdAt         DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+  goal              LearningGoal       @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  causedBy          DiagnosisFinding?  @relation("FindingCauses", fields: [causedByFindingId], references: [id], onDelete: SetNull)
+  causes            DiagnosisFinding[] @relation("FindingCauses")
+
+  @@unique([goalId, conceptKey, kind])
+  @@index([userId, goalId])
+  @@index([causedByFindingId])
+  @@map("diagnosis_findings")
+}
+
+model LearningMap {
+  id                 String            @id @default(uuid()) @db.Uuid
+  goalId             String            @map("goal_id") @db.Uuid
+  userId             String            @map("user_id") @db.Uuid
+  version            Int
+  status             LearningMapStatus @default(GENERATING)
+  summary            String?
+  estimatedMinutes   Int?              @map("estimated_minutes")
+  recommendedNodeKey String?           @map("recommended_node_key")
+  promptVersion      String            @map("prompt_version")
+  createdAt          DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+  goal               LearningGoal      @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  nodes              LearningMapNode[]
+  edges              LearningMapEdge[]
+
+  @@unique([goalId, version])
+  @@index([userId, status])
+  @@map("learning_maps")
+}
+
+model LearningMapNode {
+  id               String            @id @default(uuid()) @db.Uuid
+  mapId            String            @map("map_id") @db.Uuid
+  nodeKey          String            @map("node_key")
+  type             MapNodeType
+  status           MapNodeStatus
+  label            String
+  purpose          String
+  rationale        String
+  priority         Int               @db.SmallInt
+  estimatedMinutes Int?              @map("estimated_minutes")
+  layer            Int
+  orderInLayer     Int               @map("order_in_layer")
+  map              LearningMap       @relation(fields: [mapId], references: [id], onDelete: Cascade)
+  outgoingEdges    LearningMapEdge[] @relation("EdgeSource")
+  incomingEdges    LearningMapEdge[] @relation("EdgeTarget")
+  module           LearningModule?
+
+  @@unique([mapId, nodeKey])
+  @@index([mapId, layer, orderInLayer])
+  @@map("learning_map_nodes")
+}
+
+model LearningMapEdge {
+  id           String          @id @default(uuid()) @db.Uuid
+  mapId        String          @map("map_id") @db.Uuid
+  sourceNodeId String          @map("source_node_id") @db.Uuid
+  targetNodeId String          @map("target_node_id") @db.Uuid
+  relation     MapEdgeRelation
+  label        String?
+  map          LearningMap     @relation(fields: [mapId], references: [id], onDelete: Cascade)
+  source       LearningMapNode @relation("EdgeSource", fields: [sourceNodeId], references: [id], onDelete: Cascade)
+  target       LearningMapNode @relation("EdgeTarget", fields: [targetNodeId], references: [id], onDelete: Cascade)
+
+  @@unique([mapId, sourceNodeId, targetNodeId, relation])
+  @@index([sourceNodeId])
+  @@index([targetNodeId])
+  @@map("learning_map_edges")
+}
+
+model LearningModule {
+  id            String             @id @default(uuid()) @db.Uuid
+  goalId        String             @map("goal_id") @db.Uuid
+  userId        String             @map("user_id") @db.Uuid
+  mapNodeId     String             @unique @map("map_node_id") @db.Uuid
+  title         String
+  purpose       String
+  prerequisites Json               @default("[]")
+  outcomes      Json               @default("[]")
+  content       Json               @default("[]")
+  status        ModuleStatus       @default(GENERATING)
+  promptVersion String             @map("prompt_version")
+  createdAt     DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+  goal          LearningGoal       @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  mapNode       LearningMapNode    @relation(fields: [mapNodeId], references: [id], onDelete: Cascade)
+  activities    LearningActivity[]
+
+  @@index([userId, goalId])
+  @@map("learning_modules")
+}
+
+model LearningActivity {
+  id          String               @id @default(uuid()) @db.Uuid
+  moduleId    String               @map("module_id") @db.Uuid
+  type        ActivityType
+  position    Int
+  title       String
+  prompt      String
+  rubric      Json                 @default("[]")
+  required    Boolean              @default(true)
+  module      LearningModule       @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  submissions ActivitySubmission[]
+
+  @@unique([moduleId, position])
+  @@index([moduleId, type])
+  @@map("learning_activities")
+}
+
+model ActivitySubmission {
+  id             String           @id @default(uuid()) @db.Uuid
+  activityId     String           @map("activity_id") @db.Uuid
+  userId         String           @map("user_id") @db.Uuid
+  attempt        Int
+  responseText   String           @map("response_text")
+  evaluation     Json?
+  result         SubmissionResult @default(PENDING)
+  idempotencyKey String           @map("idempotency_key")
+  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+  activity       LearningActivity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@unique([activityId, userId, attempt])
+  @@unique([userId, idempotencyKey])
+  @@index([activityId, createdAt])
+  @@map("activity_submissions")
+}

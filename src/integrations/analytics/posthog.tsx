@@ -5,6 +5,22 @@ import { env } from '#/lib/env'
 
 let initialized = false
 
+type LearningEvent =
+  | 'diagnostic_started'
+  | 'diagnostic_answered'
+  | 'diagnostic_completed'
+  | 'learning_map_generated'
+  | 'module_generated'
+  | 'activity_submitted'
+  | 'learning_artifact_feedback'
+
+export function captureLearningEvent(
+  event: LearningEvent,
+  properties: Record<string, string | number | boolean | undefined> = {},
+) {
+  if (initialized) posthog.capture(event, properties)
+}
+
 export function PostHogAnalytics() {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,

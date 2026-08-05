@@ -13,6 +13,8 @@ import {
   GoogleTagManagerScript,
 } from '#/integrations/analytics/google-tag-manager'
 import TanStackQueryDevtools from '#/integrations/tanstack-query/devtools'
+import { AccountNavigation } from '#/components/AccountNavigation'
+import { getCurrentUserServerFn } from '#/lib/auth/functions'
 import appCss from '../styles.css?url'
 
 import type { QueryClient } from '@tanstack/react-query'
@@ -22,6 +24,9 @@ interface RouterContext {
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
+  beforeLoad: async () => ({
+    currentUser: await getCurrentUserServerFn(),
+  }),
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
@@ -44,6 +49,8 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const { currentUser } = Route.useRouteContext()
+
   return (
     <html lang="en">
       <head>
@@ -62,18 +69,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             </span>
             Accel Sphere
           </Link>
-          <nav className="site-nav" aria-label="Account">
-            <Link to="/signin" activeProps={{ 'aria-current': 'page' }}>
-              Sign in
-            </Link>
-            <Link
-              to="/signup"
-              className="nav-signup"
-              activeProps={{ 'aria-current': 'page' }}
-            >
-              Get started
-            </Link>
-          </nav>
+          <AccountNavigation currentUser={currentUser} />
         </header>
         <main id="main-content">{children}</main>
         <GoogleTagManagerPageView />

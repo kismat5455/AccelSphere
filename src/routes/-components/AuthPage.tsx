@@ -22,11 +22,14 @@ import type {
   PublicSignInInput,
   PublicSignUpInput,
 } from '#/portals/public/auth/schemas'
+import type { SignInAuthError } from '#/lib/auth/schemas'
 
 type AuthMode = 'signin' | 'signup'
 
 interface AuthPageProps {
+  authError?: SignInAuthError
   mode: AuthMode
+  redirectTo?: '/app'
 }
 
 const benefits = [
@@ -35,7 +38,11 @@ const benefits = [
   'Follow a learning path that adapts with you',
 ]
 
-export function AuthPage({ mode }: AuthPageProps) {
+export function AuthPage({
+  authError,
+  mode,
+  redirectTo = '/app',
+}: AuthPageProps) {
   const isSignUp = mode === 'signup'
 
   return (
@@ -78,7 +85,11 @@ export function AuthPage({ mode }: AuthPageProps) {
             </p>
           </div>
 
-          {isSignUp ? <SignUpForm /> : <SignInForm />}
+          {isSignUp ? (
+            <SignUpForm />
+          ) : (
+            <SignInForm authError={authError} redirectTo={redirectTo} />
+          )}
 
           <p className="auth-switch">
             {isSignUp ? 'Already have an account?' : 'New to Accel Sphere?'}{' '}
@@ -97,7 +108,13 @@ export function AuthPage({ mode }: AuthPageProps) {
   )
 }
 
-function SignInForm() {
+function SignInForm({
+  authError,
+  redirectTo,
+}: {
+  authError?: SignInAuthError
+  redirectTo: '/app'
+}) {
   const navigate = useNavigate()
   const mutation = useSignInPublicUserMutation()
   const form = useForm<PublicSignInInput>({
@@ -109,7 +126,7 @@ function SignInForm() {
 
   async function onSubmit(input: PublicSignInInput) {
     await mutation.mutateAsync(input)
-    await navigate({ to: '/' })
+    await navigate({ to: redirectTo })
   }
 
   return (
@@ -118,6 +135,7 @@ function SignInForm() {
       form={form}
       isPending={mutation.isPending}
       mutationError={mutation.error}
+      initialError={getCallbackErrorMessage(authError)}
       onSubmit={onSubmit}
       submitLabel="Sign in"
     />
@@ -146,7 +164,7 @@ function SignUpForm() {
     const result = await mutation.mutateAsync(input)
 
     if (result.session) {
-      await navigate({ to: '/' })
+      await navigate({ to: '/app' })
       return
     }
 
@@ -211,6 +229,7 @@ interface AuthFormShellProps<T extends PublicSignInInput> {
   beforeFields?: ReactNode
   formId: string
   form: UseFormReturn<T>
+  initialError?: string
   isPending: boolean
   mutationError: Error | null
   onSubmit: SubmitHandler<T>
@@ -223,6 +242,7 @@ function AuthFormShell<T extends PublicSignInInput>({
   beforeFields,
   formId,
   form,
+  initialError,
   isPending,
   mutationError,
   onSubmit,
@@ -297,9 +317,9 @@ function AuthFormShell<T extends PublicSignInInput>({
 
       {afterFields}
 
-      {mutationError && (
+      {(mutationError || initialError) && (
         <p className="auth-form-error" role="alert">
-          {getAuthErrorMessage(mutationError)}
+          {mutationError ? getAuthErrorMessage(mutationError) : initialError}
         </p>
       )}
 
@@ -373,6 +393,16 @@ function getAuthErrorMessage(error: Error) {
   }
 
   return 'We couldn’t complete that request. Please try again.'
+}
+
+function getCallbackErrorMessage(error?: SignInAuthError) {
+  if (error === 'confirmation_failed') {
+    return 'That confirmation link is invalid or has expired. Request a new link and try again.'
+  }
+  if (error === 'service_unavailable') {
+    return 'Account confirmation is temporarily unavailable. Please try again.'
+  }
+  return undefined
 }
 
 function useUnsavedChangesWarning(shouldWarn: boolean) {
