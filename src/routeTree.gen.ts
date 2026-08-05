@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as ApiAiLearningNavigatorRouteImport } from './routes/api/ai/learning-navigator'
 import { Route as ApiOpenapiJsonRouteImport } from './routes/api/openapi.json'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAiLearningNavigatorRoute = ApiAiLearningNavigatorRouteImport.update({
+  id: '/api/ai/learning-navigator',
+  path: '/api/ai/learning-navigator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiOpenapiJsonRoute = ApiOpenapiJsonRouteImport.update({
   id: '/api/openapi/json',
   path: '/api/openapi/json',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/ai/learning-navigator': typeof ApiAiLearningNavigatorRoute
   '/api/openapi/json': typeof ApiOpenapiJsonRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/ai/learning-navigator': typeof ApiAiLearningNavigatorRoute
   '/api/openapi/json': typeof ApiOpenapiJsonRoute
 }
 export interface FileRoutesById {
@@ -61,19 +69,33 @@ export interface FileRoutesById {
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/ai/learning-navigator': typeof ApiAiLearningNavigatorRoute
   '/api/openapi/json': typeof ApiOpenapiJsonRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/signin' | '/signup' | '/api/health' | '/api/openapi/json'
+  fullPaths:
+    | '/'
+    | '/signin'
+    | '/signup'
+    | '/api/health'
+    | '/api/ai/learning-navigator'
+    | '/api/openapi/json'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/signin' | '/signup' | '/api/health' | '/api/openapi/json'
+  to:
+    | '/'
+    | '/signin'
+    | '/signup'
+    | '/api/health'
+    | '/api/ai/learning-navigator'
+    | '/api/openapi/json'
   id:
     | '__root__'
     | '/'
     | '/signin'
     | '/signup'
     | '/api/health'
+    | '/api/ai/learning-navigator'
     | '/api/openapi/json'
   fileRoutesById: FileRoutesById
 }
@@ -82,6 +104,7 @@ export interface RootRouteChildren {
   SigninRoute: typeof SigninRoute
   SignupRoute: typeof SignupRoute
   ApiHealthRoute: typeof ApiHealthRoute
+  ApiAiLearningNavigatorRoute: typeof ApiAiLearningNavigatorRoute
   ApiOpenapiJsonRoute: typeof ApiOpenapiJsonRoute
 }
 
@@ -115,6 +138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/ai/learning-navigator': {
+      id: '/api/ai/learning-navigator'
+      path: '/api/ai/learning-navigator'
+      fullPath: '/api/ai/learning-navigator'
+      preLoaderRoute: typeof ApiAiLearningNavigatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/openapi/json': {
       id: '/api/openapi/json'
       path: '/api/openapi/json'
@@ -130,6 +160,7 @@ const rootRouteChildren: RootRouteChildren = {
   SigninRoute: SigninRoute,
   SignupRoute: SignupRoute,
   ApiHealthRoute: ApiHealthRoute,
+  ApiAiLearningNavigatorRoute: ApiAiLearningNavigatorRoute,
   ApiOpenapiJsonRoute: ApiOpenapiJsonRoute,
 }
 export const routeTree = rootRouteImport

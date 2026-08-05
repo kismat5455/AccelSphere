@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { json } from '@tanstack/react-start'
 import '#/contracts/health'
+import '#/contracts/learning-navigator'
 import { createOpenApiDocument } from '#/contracts/openapi'
 import { applySecurityHeaders } from '#/lib/server/security'
 import {

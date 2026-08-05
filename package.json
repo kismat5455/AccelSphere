@@ -30,12 +30,15 @@
     "audit:prod": "npm audit --omit=dev",
     "deps:unused": "knip",
     "deps:cruise": "depcruise --config .dependency-cruiser.cjs src",
+    "mastra:dev": "dotenv -e .env -e .env.local -- mastra dev",
+    "mastra:build": "dotenv -e .env -e .env.local -- mastra build",
     "lint-staged": "lint-staged",
     "prepare": "husky"
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^8.5.0",
     "@hookform/resolvers": "^5.2.2",
+    "@mastra/core": "^1.56.0",
     "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
     "@sentry/tanstackstart-react": "^10.42.0",
@@ -91,6 +94,7 @@
     "jsdom": "^28.1.0",
     "knip": "^6.5.0",
     "lint-staged": "^16.4.0",
+    "mastra": "^1.22.0",
     "prettier": "^3.8.1",
     "prisma": "^7.9.1",
     "typescript": "^5.7.2",
