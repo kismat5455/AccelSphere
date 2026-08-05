@@ -1,13 +1,16 @@
 {
   "$schema": "https://unpkg.com/knip@latest/schema.json",
-  "entry": ["src/router.tsx", "src/integrations/prisma/server.ts"],
+  "entry": [
+    "src/router.tsx",
+    "src/integrations/prisma/server.ts",
+    "src/mastra/index.ts"
+  ],
   "project": [
     "src/**/*.{ts,tsx}",
     "tests/**/*.{ts,tsx}",
     "scripts/**/*.{js,mjs}"
   ],
   "ignore": [
-    "src/integrations/supabase/*.ts",
     "src/lib/queue/*.ts",
     "src/lib/utils.ts",
     "src/lib/observability/logging.ts",

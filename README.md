@@ -18,6 +18,30 @@ Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local`,
 then enable the email provider in the Supabase Auth dashboard. If email
 confirmation is enabled, configure the project's Site URL to point to the app.
 
+## Mastra AI
+
+The authenticated `POST /api/ai/learning-navigator` endpoint uses a stateless
+Mastra agent to provide learning guidance. Add these server-only values to
+`.env.local`:
+
+```bash
+OPENAI_API_KEY=your-openai-api-key
+MASTRA_MODEL=openai/gpt-5-mini
+```
+
+Node.js 22.13 or later is required by Mastra. The regular app runtime invokes
+the registered agent directly; no standalone Mastra server is exposed in
+production.
+
+For local agent development, launch the Mastra Playground on
+`http://localhost:4111`:
+
+```bash
+npm run mastra:dev
+```
+
+Use `npm run mastra:build` to verify the standalone development entry point.
+
 ## Quality checks
 
 ```bash

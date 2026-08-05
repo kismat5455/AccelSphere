@@ -9,6 +9,7 @@ dist-ssr
 .wrangler
 .netlify
 .output
+.mastra
 .vinxi
 __unconfig*
 todos.json

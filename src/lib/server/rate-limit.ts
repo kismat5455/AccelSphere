@@ -5,9 +5,22 @@ const apiRateLimiter = new RateLimiterMemory({
   duration: 60,
 })
 
+const aiRateLimiter = new RateLimiterMemory({
+  points: 10,
+  duration: 60,
+})
+
 export async function enforceRateLimit(key: string) {
+  return consumeRateLimit(apiRateLimiter, key)
+}
+
+export async function enforceAiRateLimit(key: string) {
+  return consumeRateLimit(aiRateLimiter, key)
+}
+
+async function consumeRateLimit(limiter: RateLimiterMemory, key: string) {
   try {
-    await apiRateLimiter.consume(key)
+    await limiter.consume(key)
     return { allowed: true, retryAfterSeconds: 0 }
   } catch (error) {
     const msBeforeNext =

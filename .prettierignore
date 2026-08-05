@@ -1,3 +1,4 @@
 package-lock.json
+.agents
 pnpm-lock.yaml
 yarn.lock
