@@ -1,0 +1,8 @@
+{
+  "short_name": "App Starter",
+  "name": "Full-stack App Starter",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#f7f8fa"
+}

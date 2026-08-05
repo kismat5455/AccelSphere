@@ -1,0 +1,41 @@
+{
+  "$schema": "https://unpkg.com/knip@latest/schema.json",
+  "entry": ["src/router.tsx", "src/integrations/prisma/server.ts"],
+  "project": [
+    "src/**/*.{ts,tsx}",
+    "tests/**/*.{ts,tsx}",
+    "scripts/**/*.{js,mjs}"
+  ],
+  "ignore": [
+    "src/integrations/supabase/*.ts",
+    "src/lib/queue/*.ts",
+    "src/lib/utils.ts",
+    "src/lib/observability/logging.ts",
+    "src/integrations/tanstack-query/root-provider.tsx",
+    "src/lib/env.server.ts"
+  ],
+  "ignoreDependencies": [
+    "@hookform/resolvers",
+    "@prisma/client",
+    "@supabase/ssr",
+    "@supabase/supabase-js",
+    "@tailwindcss/typography",
+    "@tanstack/eslint-config",
+    "@tanstack/react-form",
+    "@tanstack/router-plugin",
+    "@testing-library/dom",
+    "@testing-library/jest-dom",
+    "@testing-library/react",
+    "bullmq",
+    "class-variance-authority",
+    "clsx",
+    "ioredis",
+    "lucide-react",
+    "pg",
+    "react-hook-form",
+    "tailwind-merge",
+    "tailwindcss",
+    "tw-animate-css"
+  ],
+  "ignoreBinaries": ["eslint"]
+}

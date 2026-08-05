@@ -1,0 +1,12 @@
+generator client {
+  provider   = "prisma-client"
+  output     = "../src/generated/prisma"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Add application models here, then create a migration with:
+// npm run prisma:migrate:create -- --name init
