@@ -36,6 +36,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  overflow-x: clip;
   color: var(--foreground);
   background: var(--background);
 }
@@ -263,7 +264,8 @@ a {
 .app-shell {
   display: grid;
   grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
-  width: min(90rem, 100%);
+  width: 100%;
+  max-width: 90rem;
   min-height: calc(100vh - 4rem);
   margin: 0 auto;
 }
@@ -299,6 +301,7 @@ a {
 
 .app-content {
   min-width: 0;
+  overflow: hidden;
   padding: clamp(2rem, 6vw, 5rem);
 }
 
@@ -1373,6 +1376,15 @@ a {
     display: none;
   }
 
+  .diagnosis-next-step {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .diagnosis-actions {
+    grid-column: 2;
+    justify-self: start;
+  }
+
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
@@ -1421,32 +1433,253 @@ a {
 .path-launcher {
   margin-top: 1.5rem;
 }
-.diagnostic-thread {
+
+.diagnostic-intro,
+.diagnostic-loading {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  gap: 0.9rem;
+  width: min(56rem, 100%);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(
+      circle at 92% 5%,
+      color-mix(in srgb, var(--soft-green) 78%, transparent),
+      transparent 35%
+    ),
+    var(--card);
+  box-shadow:
+    0 1px 2px rgb(23 40 32 / 7%),
+    0 24px 60px rgb(31 107 79 / 9%);
+}
+
+.diagnostic-intro {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 1.75rem);
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.diagnostic-intro-mark,
+.diagnostic-loading-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  color: var(--primary);
+  background: var(--soft-green);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.diagnostic-intro-mark svg,
+.diagnostic-loading-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.diagnostic-intro-copy {
+  min-width: 0;
+}
+
+.diagnostic-intro-copy .eyebrow,
+.diagnostic-loading .eyebrow {
+  margin-bottom: 0.65rem;
+}
+
+.diagnostic-intro h1,
+.diagnostic-header h1,
+.diagnostic-loading h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.35rem, 5vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.diagnostic-intro-copy > p:not(.eyebrow),
+.diagnostic-header > p:last-child,
+.diagnostic-loading div > p:last-child {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.diagnostic-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.75rem 0 0;
   padding: 0;
   list-style: none;
 }
+
+.diagnostic-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+  color: color-mix(in srgb, var(--foreground) 88%, var(--muted));
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.diagnostic-benefits svg {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+  color: var(--primary);
+  stroke-width: 3;
+}
+
+.diagnostic-primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  margin-top: 1.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--primary);
+  border-radius: 0.7rem;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+.diagnostic-primary-action:hover:not(:disabled) {
+  background: var(--primary-hover);
+  box-shadow: 0 7px 16px rgb(31 107 79 / 16%);
+  transform: translateY(-1px);
+}
+
+.diagnostic-primary-action:active:not(:disabled) {
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+.diagnostic-primary-action:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+.diagnostic-primary-action svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.diagnostic-primary-action .diagnostic-action-spinner {
+  animation: diagnostic-spin 800ms linear infinite;
+}
+
+.diagnostic-error {
+  margin: 0.75rem 0 0;
+  color: var(--error);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.diagnostic-loading {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.diagnostic-loading-icon svg {
+  animation: diagnostic-spin 900ms linear infinite;
+}
+
+.diagnostic-loading h1 {
+  font-size: clamp(1.85rem, 4vw, 3rem);
+}
+
+.diagnostic-shell {
+  width: min(56rem, 100%);
+}
+
+.diagnostic-header {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--border));
+  border-radius: 1.2rem;
+  background: var(--card);
+  box-shadow: 0 12px 36px rgb(23 40 32 / 6%);
+}
+
+.diagnostic-header h1 {
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+}
+
+.diagnostic-thread {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
 .diagnostic-message {
   max-width: 78%;
-  padding: 1rem;
-  border-radius: 1rem;
-  background: rgb(255 255 255 / 6%);
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem 1rem 1rem 0.3rem;
+  background: var(--card);
+  box-shadow: 0 7px 20px rgb(23 40 32 / 5%);
 }
+
 .diagnostic-message.user {
   justify-self: end;
-  background: rgb(90 110 255 / 16%);
+  border-color: color-mix(in srgb, var(--primary) 22%, var(--border));
+  border-radius: 1rem 1rem 0.3rem;
+  background: color-mix(in srgb, var(--soft-green) 58%, var(--card));
 }
+
+.diagnostic-message strong {
+  color: var(--primary);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .diagnostic-message p {
-  margin-bottom: 0;
+  margin: 0.45rem 0 0;
+  line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
 .diagnostic-composer {
   display: grid;
   gap: 0.6rem;
   margin-top: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: 0 8px 24px rgb(23 40 32 / 4%);
 }
+
+.diagnostic-composer label {
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
 .diagnostic-composer textarea,
 .activity-card textarea {
   width: 100%;
@@ -1454,25 +1687,448 @@ a {
   padding: 0.85rem;
   font: inherit;
   font-size: 1rem;
-  color: inherit;
-  background: rgb(0 0 0 / 12%);
-  border: 1px solid var(--border, rgb(255 255 255 / 18%));
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
   border-radius: 0.8rem;
   resize: vertical;
 }
+
+.diagnostic-composer textarea:focus {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 18%, transparent);
+}
+
+.diagnostic-composer .diagnostic-primary-action {
+  justify-self: start;
+  margin-top: 0.25rem;
+}
+
+.readiness-card {
+  margin-top: 1.25rem;
+  background: var(--card);
+  box-shadow: 0 8px 24px rgb(23 40 32 / 5%);
+}
+
+.readiness-card h2,
+.readiness-card p {
+  margin: 0;
+}
+
+.readiness-card p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@keyframes diagnostic-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 .finding-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  margin: 1.5rem 0;
+  margin-top: 1.25rem;
 }
-.finding-card span,
+
+.diagnosis-review {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.diagnosis-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 750;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.diagnosis-back-link:hover {
+  color: var(--primary);
+}
+
+.diagnosis-back-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.diagnosis-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 1.75rem);
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border));
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(
+      circle at 94% 8%,
+      color-mix(in srgb, var(--soft-green) 92%, transparent),
+      transparent 34%
+    ),
+    var(--card);
+  box-shadow:
+    0 1px 2px rgb(23 40 32 / 6%),
+    0 22px 55px rgb(31 107 79 / 9%);
+}
+
+.diagnosis-hero::after {
+  position: absolute;
+  z-index: -1;
+  right: -4rem;
+  bottom: -7rem;
+  width: 18rem;
+  height: 18rem;
+  border: 1.5rem solid color-mix(in srgb, var(--primary) 6%, transparent);
+  border-radius: 999px;
+  content: '';
+}
+
+.diagnosis-hero-icon,
+.diagnosis-next-step-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  color: var(--primary);
+  background: var(--soft-green);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.diagnosis-hero-icon svg,
+.diagnosis-next-step-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.diagnosis-hero-copy {
+  min-width: 0;
+}
+
+.diagnosis-hero .eyebrow,
+.diagnosis-next-step .eyebrow,
+.diagnosis-section-heading .eyebrow {
+  margin-bottom: 0.55rem;
+}
+
+.diagnosis-hero h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.2rem, 4.7vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.diagnosis-hero-copy > p:last-child {
+  max-width: 58rem;
+  margin: 1.15rem 0 0;
+  color: color-mix(in srgb, var(--foreground) 82%, var(--muted));
+  font-size: clamp(1rem, 1.7vw, 1.1rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.diagnosis-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.diagnosis-section-heading h2,
+.diagnosis-section-heading > p {
+  margin: 0;
+}
+
+.diagnosis-section-heading h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.diagnosis-section-heading > p {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.finding-card {
+  display: flex;
+  min-width: 0;
+  min-height: 19rem;
+  flex-direction: column;
+  padding: clamp(1.25rem, 3vw, 1.65rem);
+  background: var(--card);
+  box-shadow:
+    0 1px 2px rgb(23 40 32 / 5%),
+    0 12px 32px rgb(23 40 32 / 4%);
+}
+
+.finding-card[data-kind='STRENGTH'] {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  background: color-mix(in srgb, var(--soft-green) 30%, var(--card));
+}
+
+.finding-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.finding-card-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  color: var(--primary);
+  background: var(--soft-green);
+}
+
+.finding-card-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.finding-card .finding-kind,
 .content-section > span,
 .activity-card > span {
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  opacity: 0.7;
+}
+
+.finding-card h3 {
+  margin: 1rem 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.finding-card > p {
+  margin: 0.75rem 0 1.5rem;
+  color: color-mix(in srgb, var(--foreground) 80%, var(--muted));
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.finding-scores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: auto 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.finding-scores > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem 0.5rem;
+}
+
+.finding-scores dt,
+.finding-scores dd {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+
+.finding-scores dt {
+  min-width: 0;
+  color: var(--muted);
+}
+
+.finding-scores dd {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.finding-scores span {
+  grid-column: 1 / -1;
+  height: 0.3rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 12%, transparent);
+}
+
+.finding-scores i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+}
+
+.diagnosis-next-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(13rem, auto);
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+  border-radius: 1.15rem;
+  background: color-mix(in srgb, var(--soft-green) 48%, var(--card));
+}
+
+.diagnosis-next-step h2,
+.diagnosis-next-step > div > p:last-child {
+  margin: 0;
+}
+
+.diagnosis-next-step h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.diagnosis-next-step > div > p:last-child {
+  max-width: 42rem;
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.diagnosis-actions {
+  display: grid;
+  justify-items: stretch;
+  gap: 0.65rem;
+}
+
+.diagnosis-generate-button,
+.diagnosis-map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--primary);
+  border-radius: 0.7rem;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+.diagnosis-generate-button:hover:not(:disabled),
+.diagnosis-map-link:hover {
+  border-color: var(--primary-hover);
+  background: var(--primary-hover);
+  box-shadow: 0 7px 16px rgb(31 107 79 / 16%);
+  transform: translateY(-1px);
+}
+
+.diagnosis-generate-button:disabled {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+.diagnosis-generate-button svg,
+.diagnosis-map-link svg {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+}
+
+.diagnosis-map-link {
+  color: var(--primary);
+  background: var(--card);
+}
+
+.diagnosis-map-link:hover {
+  color: var(--primary-foreground);
+}
+
+.diagnosis-action-error {
+  max-width: 18rem;
+  margin: 0;
+  color: var(--error);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.diagnosis-state {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  width: min(42rem, 100%);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: 0 12px 36px rgb(23 40 32 / 6%);
+}
+
+.diagnosis-state > svg {
+  width: 2rem;
+  height: 2rem;
+  color: var(--primary);
+}
+
+.diagnosis-state h1,
+.diagnosis-state div > p:last-child {
+  margin: 0;
+}
+
+.diagnosis-state h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.diagnosis-state div > p:last-child {
+  margin-top: 0.45rem;
+  color: var(--muted);
+}
+
+.diagnosis-state .button-link {
+  margin-top: 1rem;
+}
+
+.diagnosis-state-error > svg {
+  color: var(--error);
+}
+
+.diagnosis-spinner {
+  animation: diagnostic-spin 800ms linear infinite;
 }
 .map-canvas {
   margin: 1.5rem 0;
@@ -2165,6 +2821,59 @@ a {
 }
 
 @media (max-width: 600px) {
+  .diagnosis-hero {
+    grid-template-columns: 1fr;
+    border-radius: 1rem;
+  }
+
+  .diagnosis-hero-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.8rem;
+  }
+
+  .diagnosis-section-heading {
+    align-items: flex-start;
+  }
+
+  .finding-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .finding-card {
+    min-height: 0;
+  }
+
+  .diagnosis-next-step {
+    grid-template-columns: 1fr;
+  }
+
+  .diagnosis-actions {
+    grid-column: auto;
+    justify-self: stretch;
+  }
+
+  .diagnosis-state {
+    grid-template-columns: 1fr;
+  }
+
+  .diagnostic-intro {
+    grid-template-columns: 1fr;
+    border-radius: 1rem;
+  }
+
+  .diagnostic-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .diagnostic-primary-action {
+    width: 100%;
+  }
+
+  .diagnostic-composer .diagnostic-primary-action {
+    justify-self: stretch;
+  }
+
   .diagnostic-message {
     max-width: 94%;
   }
@@ -2201,8 +2910,23 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .map-action-button,
-  .activity-submit {
+  .activity-submit,
+  .diagnostic-primary-action,
+  .diagnosis-generate-button,
+  .diagnosis-map-link {
     transition: none;
+  }
+
+  .diagnostic-loading-icon svg {
+    animation: none;
+  }
+
+  .diagnostic-primary-action .diagnostic-action-spinner {
+    animation: none;
+  }
+
+  .diagnosis-spinner {
+    animation: none;
   }
 }
 

@@ -28,7 +28,11 @@ import {
   submissionResponseSchema,
   submissionsResponseSchema,
 } from './schemas'
-import { createInitialDiagnosticTurn } from './diagnostic'
+import {
+  createDiagnosticTurnPrompt,
+  createInitialDiagnosticTurn,
+  hasSufficientDiagnosticCoverage,
+} from './diagnostic'
 import type { z } from 'zod'
 
 const MAX_QUESTIONS = 8
@@ -45,6 +49,7 @@ async function getContext(userId: string, goalId: string) {
       title: goal.title,
       statement: goal.originalStatement,
       outcome: goal.successOutcome,
+      motivation: goal.motivation,
       context: goal.currentContext,
       weeklyMinutes: goal.weeklyMinutes,
     },
@@ -80,7 +85,10 @@ export async function startDiagnostic(userId: string, goalId: string) {
   if (existing) return serializeDiagnostic(existing)
 
   const context = await getContext(userId, goalId)
-  const turn = createInitialDiagnosticTurn(context.goal.title)
+  const turn = createInitialDiagnosticTurn(
+    context.goal.title,
+    context.goal.motivation,
+  )
   const created = await getPrismaClient().$transaction(async (tx) => {
     const session = await tx.diagnosticSession.create({
       data: {
@@ -150,11 +158,20 @@ export async function answerDiagnostic(
   const nextCount = session.questionCount + 1
   const turn = await ai(
     'diagnostic_turn',
-    `Use trusted server history. Ask at most one question. Mark READY when sufficiently certain or question ${nextCount} reaches ${MAX_QUESTIONS}.\n<context>${JSON.stringify(context)}</context>\n<trusted_history>${JSON.stringify(trustedHistory)}</trusted_history>`,
+    createDiagnosticTurnPrompt({
+      context,
+      trustedHistory,
+      coverage: session.coverage,
+      uncertaintyScore: session.uncertaintyScore,
+      nextCount,
+      maxQuestions: MAX_QUESTIONS,
+    }),
     diagnosticTurnOutputSchema,
   )
   const status =
-    turn.readiness === 'READY' || nextCount >= MAX_QUESTIONS
+    nextCount >= MAX_QUESTIONS ||
+    (turn.readiness === 'READY' &&
+      hasSufficientDiagnosticCoverage(turn.coverage))
       ? 'READY'
       : 'ACTIVE'
   const updated = await getPrismaClient().$transaction(async (tx) => {
@@ -212,7 +229,7 @@ export async function completeDiagnostic(userId: string, goalId: string) {
   const context = await getContext(userId, goalId)
   const diagnosis = await ai(
     `root_cause_diagnosis:${DIAGNOSIS_PROMPT_VERSION}`,
-    `Distinguish demonstrated strengths, surface gaps, prerequisites, root causes, and remaining uncertainty. Evidence refs must be safe labels only.\n<context>${JSON.stringify(context)}</context>\n<trusted_history>${JSON.stringify(session.messages.map(({ role, content }) => ({ role, content })))}</trusted_history>`,
+    `Distinguish demonstrated strengths, surface gaps, prerequisites, root causes, and remaining uncertainty. Consider emotional, social, motivational, practical-constraint, and self-regulation barriers only when supported by the learner's own words. Do not diagnose mental-health conditions or infer sensitive traits. Evidence refs must be safe labels only.\n<context>${JSON.stringify(context)}</context>\n<trusted_history>${JSON.stringify(session.messages.map(({ role, content }) => ({ role, content })))}</trusted_history>`,
     diagnosisOutputSchema,
   )
   await getPrismaClient().$transaction(async (tx) => {

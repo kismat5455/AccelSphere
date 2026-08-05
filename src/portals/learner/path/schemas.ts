@@ -27,23 +27,81 @@ export const diagnosticAnswerSchema = z.object({
   expectedVersion: z.number().int().positive(),
 })
 
-export const diagnosticTurnOutputSchema = z.object({
-  assistantMessage: z.string().min(1).max(1_500),
-  questionIntent: z.string().min(1).max(160),
-  readiness: z.enum(['CONTINUE', 'READY']),
-  uncertaintyScore: z.number().int().min(0).max(100),
-  hypothesis: z.object({
-    likelyStrengths: z.array(z.string().max(160)).max(5),
-    likelyGaps: z.array(z.string().max(160)).max(5),
-    unknowns: z.array(z.string().max(160)).max(5),
-  }),
-  coverage: z.object({
-    currentAbility: z.boolean(),
-    prerequisites: z.boolean(),
-    misconceptions: z.boolean(),
-    constraints: z.boolean(),
-  }),
-})
+const prematureDiagnosticContent =
+  /(^|\n)\s*(summary|key next steps?|recommendations?|action plan)\s*:|(^|\n)\s*\d+[.)]\s|\b(done when|I recommend|you should|next steps? (?:are|include))\b/i
+
+export const diagnosticTurnOutputSchema = z
+  .object({
+    assistantMessage: z.string().trim().min(1).max(600),
+    questionIntent: z.string().min(1).max(160),
+    readiness: z.enum(['CONTINUE', 'READY']),
+    uncertaintyScore: z.number().int().min(0).max(100),
+    hypothesis: z.object({
+      likelyStrengths: z.array(z.string().max(160)).max(5),
+      likelyGaps: z.array(z.string().max(160)).max(5),
+      unknowns: z.array(z.string().max(160)).max(5),
+    }),
+    coverage: z.object({
+      currentAbility: z.boolean(),
+      prerequisites: z.boolean(),
+      misconceptions: z.boolean(),
+      constraints: z.boolean(),
+      emotionalBarriers: z.boolean(),
+      socialBarriers: z.boolean(),
+      motivationalBarriers: z.boolean(),
+      selfRegulationBarriers: z.boolean(),
+    }),
+  })
+  .superRefine((turn, context) => {
+    const questionCount = turn.assistantMessage.match(/\?/g)?.length ?? 0
+
+    if (prematureDiagnosticContent.test(turn.assistantMessage)) {
+      context.addIssue({
+        code: 'custom',
+        path: ['assistantMessage'],
+        message:
+          'Do not provide summaries, recommendations, or plans during diagnostic questioning.',
+      })
+    }
+
+    if (turn.readiness === 'CONTINUE' && questionCount !== 1) {
+      context.addIssue({
+        code: 'custom',
+        path: ['assistantMessage'],
+        message:
+          'A continuing diagnostic turn must contain exactly one question.',
+      })
+    }
+
+    if (
+      turn.readiness === 'CONTINUE' &&
+      (turn.assistantMessage.length > 400 ||
+        /[\r\n]/.test(turn.assistantMessage))
+    ) {
+      context.addIssue({
+        code: 'custom',
+        path: ['assistantMessage'],
+        message:
+          'A continuing diagnostic turn must be one concise paragraph of at most 400 characters.',
+      })
+    }
+
+    if (turn.readiness === 'CONTINUE' && !turn.assistantMessage.endsWith('?')) {
+      context.addIssue({
+        code: 'custom',
+        path: ['assistantMessage'],
+        message: 'A continuing diagnostic turn must end with its question.',
+      })
+    }
+
+    if (turn.readiness === 'READY' && questionCount > 0) {
+      context.addIssue({
+        code: 'custom',
+        path: ['assistantMessage'],
+        message: 'A ready diagnostic turn must not ask another question.',
+      })
+    }
+  })
 
 const findingSchema = z.object({
   id: z.uuid().optional(),
