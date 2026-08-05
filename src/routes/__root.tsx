@@ -29,8 +29,13 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         name: 'viewport',
         content: 'width=device-width, initial-scale=1',
       },
-      { name: 'theme-color', content: '#ffffff' },
-      { title: 'App Starter' },
+      { name: 'theme-color', content: '#f5f1e8' },
+      {
+        name: 'description',
+        content:
+          'Accel Sphere creates personalized, adaptive learning paths built around your goals.',
+      },
+      { title: 'Accel Sphere' },
     ],
     links: [{ rel: 'stylesheet', href: appCss }],
   }),
@@ -52,8 +57,23 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         </a>
         <header className="site-header">
           <Link to="/" className="brand" translate="no">
-            App Starter
+            <span className="brand-mark" aria-hidden="true">
+              A
+            </span>
+            Accel Sphere
           </Link>
+          <nav className="site-nav" aria-label="Account">
+            <Link to="/signin" activeProps={{ 'aria-current': 'page' }}>
+              Sign in
+            </Link>
+            <Link
+              to="/signup"
+              className="nav-signup"
+              activeProps={{ 'aria-current': 'page' }}
+            >
+              Get started
+            </Link>
+          </nav>
         </header>
         <main id="main-content">{children}</main>
         <GoogleTagManagerPageView />

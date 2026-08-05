@@ -1,8 +1,8 @@
-# Full-stack app starter
+# Accel Sphere
 
-A neutral starter for building a typed React application with TanStack Start,
-TanStack Router, TanStack Query, Supabase Auth, Prisma, PostgreSQL, and optional
-DigitalOcean Spaces-compatible object storage.
+Accel Sphere is an AI learning navigator that understands a learner's goal,
+identifies the knowledge gaps standing in the way, and creates the most direct
+personalized path toward mastery.
 
 ## Setup
 
@@ -10,6 +10,13 @@ DigitalOcean Spaces-compatible object storage.
 2. Install dependencies with `npm install`.
 3. Add Prisma models to `prisma/schema.prisma` and create the initial migration.
 4. Start the app with `npm run dev`.
+
+## Supabase Auth
+
+The `/signup` and `/signin` pages use Supabase email/password authentication.
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local`,
+then enable the email provider in the Supabase Auth dashboard. If email
+confirmation is enabled, configure the project's Site URL to point to the app.
 
 ## Quality checks
 

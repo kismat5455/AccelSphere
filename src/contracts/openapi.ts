@@ -15,7 +15,7 @@ export function createOpenApiDocument() {
   return generator.generateDocument({
     openapi: '3.0.0',
     info: {
-      title: 'App Starter API',
+      title: 'Accel Sphere API',
       version: '1.0.0',
     },
   })

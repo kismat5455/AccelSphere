@@ -15,10 +15,7 @@
     "src/lib/env.server.ts"
   ],
   "ignoreDependencies": [
-    "@hookform/resolvers",
     "@prisma/client",
-    "@supabase/ssr",
-    "@supabase/supabase-js",
     "@tailwindcss/typography",
     "@tanstack/eslint-config",
     "@tanstack/react-form",
@@ -30,9 +27,7 @@
     "class-variance-authority",
     "clsx",
     "ioredis",
-    "lucide-react",
     "pg",
-    "react-hook-form",
     "tailwind-merge",
     "tailwindcss",
     "tw-animate-css"

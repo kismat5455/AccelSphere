@@ -3,7 +3,7 @@ import { openApiRegistry } from './openapi'
 
 export const healthResponseSchema = z.object({
   ok: z.boolean().openapi({ example: true }),
-  service: z.string().openapi({ example: 'app-starter' }),
+  service: z.string().openapi({ example: 'accel-sphere' }),
   timestamp: z.string().datetime(),
 })
 

@@ -1,8 +1,8 @@
 {
-  "short_name": "App Starter",
-  "name": "Full-stack App Starter",
+  "short_name": "Accel Sphere",
+  "name": "Accel Sphere — Personalized AI Learning Navigator",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#ffffff",
-  "background_color": "#f7f8fa"
+  "theme_color": "#f5f1e8",
+  "background_color": "#f5f1e8"
 }

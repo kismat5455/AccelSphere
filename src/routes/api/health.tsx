@@ -44,7 +44,7 @@ export const Route = createFileRoute('/api/health')({
 
         const payload = healthResponseSchema.parse({
           ok: true,
-          service: 'app-starter',
+          service: 'accel-sphere',
           timestamp: new Date().toISOString(),
         })
         const response = json(payload, { headers })
@@ -55,7 +55,7 @@ export const Route = createFileRoute('/api/health')({
           status,
           durationMs: Date.now() - start,
           metadata: {
-            service: 'app-starter',
+            service: 'accel-sphere',
           },
         })
 

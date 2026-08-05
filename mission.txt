@@ -1,0 +1,699 @@
+# AI Learning Navigator
+
+## Product Vision & Platform Workflow
+
+### Product Requirements Document (Conceptual)
+
+**Version:** 1.0
+**Status:** Product Vision & Workflow
+**Audience:** Product Designers, UX Designers, AI Designers, Founding Team, Claude Code, Codex
+
+---
+
+# Vision
+
+Most learning platforms begin with a curriculum.
+
+Our platform begins with the learner.
+
+Instead of asking:
+
+> "What course would you like to take?"
+
+We ask:
+
+> "What are you trying to achieve?"
+
+Our goal is not to build another AI tutor.
+
+Our goal is to build an **AI Learning Navigator**.
+
+The platform should understand:
+
+* where the learner wants to go,
+* where they currently are,
+* what is preventing them from reaching their goal,
+* and generate the shortest, most personalized learning journey possible.
+
+The AI should function like Google Maps for learning.
+
+It should continuously understand the learner, reroute when necessary, and always know what the learner should do next.
+
+---
+
+# Core Philosophy
+
+The platform follows five core principles.
+
+## 1. Goal First
+
+People don't wake up wanting to learn recursion.
+
+They wake up wanting to:
+
+* Become a Software Engineer
+* Pass tomorrow's exam
+* Learn Japanese before a trip
+* Build an app
+* Understand investing
+* Get promoted
+* Switch careers
+
+The platform always begins with the real goal.
+
+---
+
+## 2. Understand Before Teaching
+
+Teaching is not the first step.
+
+Understanding is.
+
+Before recommending lessons, the AI should understand:
+
+* current knowledge
+* previous experience
+* misconceptions
+* confidence
+* available time
+* motivation
+* preferred learning style
+* existing resources
+
+The platform should never assume two learners with the same goal need the same journey.
+
+---
+
+## 3. Teach Only What Matters
+
+Traditional learning platforms teach everything.
+
+Our platform teaches only what is necessary.
+
+If a learner already understands 80% of a topic, they should never be forced to repeat it.
+
+Likewise, if a learner is missing a fundamental prerequisite, the platform should discover it before moving forward.
+
+---
+
+## 4. Learning is Continuous
+
+Assessment should never be a separate activity.
+
+Every interaction becomes evidence.
+
+Every question.
+
+Every mistake.
+
+Every explanation.
+
+Every project.
+
+Every conversation.
+
+The platform continuously updates its understanding of the learner.
+
+---
+
+## 5. Every Learner is Unique
+
+There is no universal learning path.
+
+The platform generates a unique journey for every learner.
+
+No two learners should receive identical learning experiences.
+
+---
+
+# User Journey
+
+---
+
+# Phase 1 — Define the Destination
+
+The learner enters the platform.
+
+Instead of browsing courses, they are asked:
+
+> "What are you trying to accomplish?"
+
+Examples:
+
+* I want to become a Backend Engineer.
+* I want to pass my Calculus exam.
+* I want to learn French.
+* I want to build an e-commerce website.
+* I want to understand stock investing.
+* I want to prepare for a technical interview.
+* I want to improve my writing.
+
+The goal becomes the foundation of the entire experience.
+
+---
+
+# Phase 2 — Gather Context
+
+The platform now gathers context.
+
+Instead of asking the learner to manually explain everything, the AI accepts multiple forms of input.
+
+The learner may provide:
+
+* a written description
+* a resume
+* a portfolio
+* a GitHub repository
+* lecture notes
+* assignments
+* PDFs
+* research papers
+* syllabi
+* project specifications
+* previous work
+* certificates
+* links to learning resources
+
+The AI analyzes these resources to build an initial understanding of the learner.
+
+The learner should feel that the platform is trying to understand them rather than test them.
+
+---
+
+# Phase 3 — Build an Initial Understanding
+
+The AI forms an initial hypothesis.
+
+Rather than immediately asking dozens of questions, it estimates:
+
+* existing strengths
+* possible weaknesses
+* missing prerequisites
+* uncertainty areas
+* likely experience level
+
+This understanding is only a starting point.
+
+Nothing is assumed to be permanently correct.
+
+---
+
+# Phase 4 — Adaptive Learning Conversation
+
+Instead of presenting a traditional assessment, the AI begins a conversation.
+
+Every question depends on previous answers.
+
+The objective is not to test the learner.
+
+The objective is to reduce uncertainty.
+
+Example:
+
+Learner:
+
+"I know Python."
+
+AI:
+
+"What kinds of projects have you built?"
+
+Learner:
+
+"A web scraper."
+
+AI:
+
+"Did you use classes?"
+
+Learner:
+
+"No."
+
+The AI now knows significantly more than it would from a multiple-choice quiz.
+
+The conversation continues only while useful.
+
+Once the AI has enough confidence, it stops asking and begins helping.
+
+The learner should never feel trapped inside an onboarding questionnaire.
+
+---
+
+# Phase 5 — Identify Root Causes
+
+This is the most important phase.
+
+The platform should not simply identify weak topics.
+
+It should identify why those weaknesses exist.
+
+Examples:
+
+Instead of saying:
+
+"You struggle with recursion."
+
+The platform explains:
+
+"Your understanding of recursion is limited because function execution and stack behavior are still unclear."
+
+Another example:
+
+Instead of:
+
+"You struggle with Calculus."
+
+The platform identifies:
+
+"Your algebra foundation is incomplete, which prevents progress in Calculus."
+
+The goal is always to discover the real obstacle.
+
+---
+
+# Phase 6 — Create the Learning Map
+
+Once the learner is understood, the platform generates a personalized learning map.
+
+The learning map should answer:
+
+Where am I today?
+
+Where am I trying to go?
+
+What knowledge already exists?
+
+What knowledge is missing?
+
+What should I learn first?
+
+How long might it take?
+
+Which concepts unlock the greatest progress?
+
+The learner should immediately understand their journey.
+
+---
+
+# Phase 7 — Prioritize Learning Gaps
+
+Not every missing concept is equally important.
+
+The AI ranks gaps according to:
+
+* dependency
+* impact
+* learner goals
+* estimated effort
+* urgency
+* confidence level
+
+For example:
+
+Learning Gap A
+
+Critical prerequisite.
+
+Learning Gap B
+
+Useful later.
+
+Learning Gap C
+
+Optional.
+
+The learner can follow AI recommendations or choose their own path.
+
+The AI remains flexible.
+
+---
+
+# Phase 8 — Generate a Personalized Learning Journey
+
+Instead of assigning a fixed course, the AI generates a learning journey.
+
+The journey consists of small learning modules.
+
+Each module has a clear purpose.
+
+Each module answers:
+
+Why am I learning this?
+
+How does this help my goal?
+
+What should I already know?
+
+What will I know afterward?
+
+Every module should feel meaningful.
+
+---
+
+# Phase 9 — Learn Through Multiple Experiences
+
+Learning should never rely on a single format.
+
+Depending on the learner and subject, the platform can use:
+
+* interactive explanations
+* diagrams
+* animations
+* analogies
+* visualizations
+* conversations
+* examples
+* case studies
+* projects
+* simulations
+* challenges
+* reflection exercises
+
+Different learners may receive different experiences for the same concept.
+
+The goal is understanding, not content consumption.
+
+---
+
+# Phase 10 — Learn by Doing
+
+Knowledge becomes meaningful only through application.
+
+Every module should include opportunities to apply learning.
+
+Examples:
+
+Software
+
+Build a feature.
+
+Math
+
+Solve realistic problems.
+
+Language
+
+Hold conversations.
+
+Finance
+
+Analyze scenarios.
+
+Writing
+
+Write and revise.
+
+The platform emphasizes active learning over passive reading.
+
+---
+
+# Phase 11 — Reflection
+
+After learning, the learner reflects.
+
+Instead of asking:
+
+"What is the answer?"
+
+The platform asks:
+
+"Explain this concept in your own words."
+
+or
+
+"Teach it back."
+
+or
+
+"Apply it in a different situation."
+
+Reflection helps distinguish memorization from understanding.
+
+---
+
+# Phase 12 — Continuous Understanding
+
+Every learner interaction updates the platform's understanding.
+
+Examples:
+
+Correct answers
+
+Incorrect answers
+
+Questions asked
+
+Projects completed
+
+Concept explanations
+
+Patterns of mistakes
+
+Confidence
+
+Study consistency
+
+Learning speed
+
+The learner profile evolves continuously.
+
+There is no need for large reassessments.
+
+Learning itself becomes the assessment.
+
+---
+
+# Phase 13 — Adapt the Journey
+
+The learning journey is never fixed.
+
+As the learner grows, the platform adapts.
+
+Examples:
+
+Skip mastered topics.
+
+Revisit forgotten concepts.
+
+Slow down difficult sections.
+
+Increase challenge.
+
+Recommend projects.
+
+Suggest review sessions.
+
+Introduce new goals.
+
+The journey is always evolving.
+
+---
+
+# Phase 14 — Long-Term Learning Companion
+
+The platform should become a long-term learning partner.
+
+Months later, it still remembers:
+
+past goals
+
+completed projects
+
+strengths
+
+weaknesses
+
+learning preferences
+
+retention
+
+confidence
+
+recurring misconceptions
+
+When the learner starts a new goal, the platform already knows where to begin.
+
+The learner never starts from zero again.
+
+---
+
+# Learner Experience Principles
+
+The learner should always feel:
+
+"I am understood."
+
+"I know exactly where I am."
+
+"I know why I am learning this."
+
+"I know what comes next."
+
+"I am making measurable progress."
+
+The platform should eliminate uncertainty.
+
+---
+
+# Platform Principles
+
+The platform should always:
+
+Understand before teaching.
+
+Teach only what matters.
+
+Adapt continuously.
+
+Use conversation instead of rigid questionnaires.
+
+Focus on goals instead of courses.
+
+Explain reasoning.
+
+Provide transparency.
+
+Encourage curiosity.
+
+Promote confidence.
+
+Support lifelong learning.
+
+---
+
+# Example User Journey
+
+## Example 1
+
+Goal
+
+Become a Backend Engineer.
+
+The learner uploads:
+
+Resume.
+
+GitHub profile.
+
+The AI discovers:
+
+Strong Java knowledge.
+
+Good SQL knowledge.
+
+Limited Docker experience.
+
+No authentication experience.
+
+Weak system design.
+
+Instead of assigning a generic Backend course, the platform creates a journey specifically targeting the missing concepts.
+
+---
+
+## Example 2
+
+Goal
+
+Pass Calculus in two weeks.
+
+The AI discovers:
+
+Strong geometry.
+
+Weak algebra.
+
+The platform temporarily pauses Calculus and teaches only the algebra concepts necessary for success.
+
+Once confidence improves, Calculus resumes.
+
+---
+
+## Example 3
+
+Goal
+
+Learn Japanese for travel.
+
+The learner only needs conversational skills.
+
+The platform avoids unnecessary grammar depth and instead prioritizes:
+
+greetings
+
+restaurants
+
+directions
+
+shopping
+
+transportation
+
+common conversations
+
+The journey matches the real objective.
+
+---
+
+# Success Metrics
+
+The platform succeeds when learners say:
+
+"I finally understand why I was stuck."
+
+"I didn't waste time learning things I already knew."
+
+"The learning path felt built specifically for me."
+
+"I always knew what I should do next."
+
+"I reached my goal faster than expected."
+
+---
+
+# What Makes This Platform Different
+
+Traditional Learning Platforms
+
+• Start with a course.
+• Everyone follows roughly the same curriculum.
+• Assess knowledge after teaching.
+• Focus on content delivery.
+• Static learning paths.
+• Learners adapt to the platform.
+
+AI Tutors
+
+• Answer questions.
+• Explain concepts.
+• Generate examples.
+• React to user prompts.
+• Do not deeply understand the learner over time.
+
+Our Platform
+
+• Starts with the learner's goal.
+• Builds an understanding before teaching.
+• Finds root causes instead of surface mistakes.
+• Generates unique learning journeys.
+• Continuously updates its understanding.
+• Adapts after every interaction.
+• Optimizes for the shortest path to mastery.
+• The platform adapts to the learner.
+
+---
+
+# Product Mission
+
+We are not building another online course platform.
+
+We are not building another chatbot.
+
+We are building an intelligent learning companion that understands every learner individually, discovers what is preventing them from reaching their goals, and continuously guides them along the fastest personalized path toward mastery.
+
+The learner should never wonder:
+
+"What should I learn next?"
+
+The platform should always know the answer.

@@ -4,7 +4,7 @@ export const handlers = [
   http.get('/api/health', () => {
     return HttpResponse.json({
       ok: true,
-      service: 'app-starter',
+      service: 'accel-sphere',
       timestamp: new Date().toISOString(),
     })
   }),

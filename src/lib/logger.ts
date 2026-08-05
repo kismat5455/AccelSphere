@@ -3,7 +3,7 @@ import pino from 'pino'
 const isDevelopment = import.meta.env.DEV
 
 export const logger = pino({
-  name: 'app-starter',
+  name: 'accel-sphere',
   level: isDevelopment ? 'debug' : 'info',
   browser: {
     asObject: true,
