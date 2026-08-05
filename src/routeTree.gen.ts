@@ -22,6 +22,7 @@ import { Route as ApiLearnerProfileRouteImport } from './routes/api/learner/prof
 import { Route as ApiOpenapiJsonRouteImport } from './routes/api/openapi.json'
 import { Route as AppGoalsGoalIdRouteImport } from './routes/app.goals.$goalId'
 import { Route as ApiLearnerGoalsGoalIdRouteImport } from './routes/api/learner/goals/$goalId'
+import { Route as AppGoalsGoalIdIndexRouteImport } from './routes/app.goals.$goalId.index'
 import { Route as AppGoalsGoalIdDiagnosisRouteImport } from './routes/app.goals.$goalId.diagnosis'
 import { Route as AppGoalsGoalIdDiagnosticRouteImport } from './routes/app.goals.$goalId.diagnostic'
 import { Route as AppGoalsGoalIdMapRouteImport } from './routes/app.goals.$goalId.map'
@@ -107,6 +108,11 @@ const ApiLearnerGoalsGoalIdRoute = ApiLearnerGoalsGoalIdRouteImport.update({
   id: '/$goalId',
   path: '/$goalId',
   getParentRoute: () => ApiLearnerGoalsRoute,
+} as any)
+const AppGoalsGoalIdIndexRoute = AppGoalsGoalIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppGoalsGoalIdRoute,
 } as any)
 const AppGoalsGoalIdDiagnosisRoute = AppGoalsGoalIdDiagnosisRouteImport.update({
   id: '/diagnosis',
@@ -244,6 +250,7 @@ export interface FileRoutesByFullPath {
   '/app/goals/$goalId/diagnosis': typeof AppGoalsGoalIdDiagnosisRoute
   '/app/goals/$goalId/diagnostic': typeof AppGoalsGoalIdDiagnosticRoute
   '/app/goals/$goalId/map': typeof AppGoalsGoalIdMapRoute
+  '/app/goals/$goalId/': typeof AppGoalsGoalIdIndexRoute
   '/api/learner/activities/$activityId/submissions': typeof ApiLearnerActivitiesActivityIdSubmissionsRoute
   '/api/learner/goals/$goalId/archive': typeof ApiLearnerGoalsGoalIdArchiveRoute
   '/api/learner/goals/$goalId/diagnosis': typeof ApiLearnerGoalsGoalIdDiagnosisRoute
@@ -273,11 +280,11 @@ export interface FileRoutesByTo {
   '/api/learner/goals': typeof ApiLearnerGoalsRouteWithChildren
   '/api/learner/profile': typeof ApiLearnerProfileRoute
   '/api/openapi/json': typeof ApiOpenapiJsonRoute
-  '/app/goals/$goalId': typeof AppGoalsGoalIdRouteWithChildren
   '/api/learner/goals/$goalId': typeof ApiLearnerGoalsGoalIdRouteWithChildren
   '/app/goals/$goalId/diagnosis': typeof AppGoalsGoalIdDiagnosisRoute
   '/app/goals/$goalId/diagnostic': typeof AppGoalsGoalIdDiagnosticRoute
   '/app/goals/$goalId/map': typeof AppGoalsGoalIdMapRoute
+  '/app/goals/$goalId': typeof AppGoalsGoalIdIndexRoute
   '/api/learner/activities/$activityId/submissions': typeof ApiLearnerActivitiesActivityIdSubmissionsRoute
   '/api/learner/goals/$goalId/archive': typeof ApiLearnerGoalsGoalIdArchiveRoute
   '/api/learner/goals/$goalId/diagnosis': typeof ApiLearnerGoalsGoalIdDiagnosisRoute
@@ -314,6 +321,7 @@ export interface FileRoutesById {
   '/app/goals/$goalId/diagnosis': typeof AppGoalsGoalIdDiagnosisRoute
   '/app/goals/$goalId/diagnostic': typeof AppGoalsGoalIdDiagnosticRoute
   '/app/goals/$goalId/map': typeof AppGoalsGoalIdMapRoute
+  '/app/goals/$goalId/': typeof AppGoalsGoalIdIndexRoute
   '/api/learner/activities/$activityId/submissions': typeof ApiLearnerActivitiesActivityIdSubmissionsRoute
   '/api/learner/goals/$goalId/archive': typeof ApiLearnerGoalsGoalIdArchiveRoute
   '/api/learner/goals/$goalId/diagnosis': typeof ApiLearnerGoalsGoalIdDiagnosisRoute
@@ -351,6 +359,7 @@ export interface FileRouteTypes {
     | '/app/goals/$goalId/diagnosis'
     | '/app/goals/$goalId/diagnostic'
     | '/app/goals/$goalId/map'
+    | '/app/goals/$goalId/'
     | '/api/learner/activities/$activityId/submissions'
     | '/api/learner/goals/$goalId/archive'
     | '/api/learner/goals/$goalId/diagnosis'
@@ -380,11 +389,11 @@ export interface FileRouteTypes {
     | '/api/learner/goals'
     | '/api/learner/profile'
     | '/api/openapi/json'
-    | '/app/goals/$goalId'
     | '/api/learner/goals/$goalId'
     | '/app/goals/$goalId/diagnosis'
     | '/app/goals/$goalId/diagnostic'
     | '/app/goals/$goalId/map'
+    | '/app/goals/$goalId'
     | '/api/learner/activities/$activityId/submissions'
     | '/api/learner/goals/$goalId/archive'
     | '/api/learner/goals/$goalId/diagnosis'
@@ -420,6 +429,7 @@ export interface FileRouteTypes {
     | '/app/goals/$goalId/diagnosis'
     | '/app/goals/$goalId/diagnostic'
     | '/app/goals/$goalId/map'
+    | '/app/goals/$goalId/'
     | '/api/learner/activities/$activityId/submissions'
     | '/api/learner/goals/$goalId/archive'
     | '/api/learner/goals/$goalId/diagnosis'
@@ -545,6 +555,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/learner/goals/$goalId'
       preLoaderRoute: typeof ApiLearnerGoalsGoalIdRouteImport
       parentRoute: typeof ApiLearnerGoalsRoute
+    }
+    '/app/goals/$goalId/': {
+      id: '/app/goals/$goalId/'
+      path: '/'
+      fullPath: '/app/goals/$goalId/'
+      preLoaderRoute: typeof AppGoalsGoalIdIndexRouteImport
+      parentRoute: typeof AppGoalsGoalIdRoute
     }
     '/app/goals/$goalId/diagnosis': {
       id: '/app/goals/$goalId/diagnosis'
@@ -693,6 +710,7 @@ interface AppGoalsGoalIdRouteChildren {
   AppGoalsGoalIdDiagnosisRoute: typeof AppGoalsGoalIdDiagnosisRoute
   AppGoalsGoalIdDiagnosticRoute: typeof AppGoalsGoalIdDiagnosticRoute
   AppGoalsGoalIdMapRoute: typeof AppGoalsGoalIdMapRoute
+  AppGoalsGoalIdIndexRoute: typeof AppGoalsGoalIdIndexRoute
   AppGoalsGoalIdModulesModuleIdRoute: typeof AppGoalsGoalIdModulesModuleIdRoute
 }
 
@@ -700,6 +718,7 @@ const AppGoalsGoalIdRouteChildren: AppGoalsGoalIdRouteChildren = {
   AppGoalsGoalIdDiagnosisRoute: AppGoalsGoalIdDiagnosisRoute,
   AppGoalsGoalIdDiagnosticRoute: AppGoalsGoalIdDiagnosticRoute,
   AppGoalsGoalIdMapRoute: AppGoalsGoalIdMapRoute,
+  AppGoalsGoalIdIndexRoute: AppGoalsGoalIdIndexRoute,
   AppGoalsGoalIdModulesModuleIdRoute: AppGoalsGoalIdModulesModuleIdRoute,
 }
 

@@ -28,6 +28,7 @@ import {
   submissionResponseSchema,
   submissionsResponseSchema,
 } from './schemas'
+import { createInitialDiagnosticTurn } from './diagnostic'
 import type { z } from 'zod'
 
 const MAX_QUESTIONS = 8
@@ -79,11 +80,7 @@ export async function startDiagnostic(userId: string, goalId: string) {
   if (existing) return serializeDiagnostic(existing)
 
   const context = await getContext(userId, goalId)
-  const turn = await ai(
-    'diagnostic_initial',
-    `Ask exactly one high-value diagnostic question grounded in this context.\n<learner_context>${JSON.stringify(context)}</learner_context>`,
-    diagnosticTurnOutputSchema,
-  )
+  const turn = createInitialDiagnosticTurn(context.goal.title)
   const created = await getPrismaClient().$transaction(async (tx) => {
     const session = await tx.diagnosticSession.create({
       data: {
@@ -122,11 +119,6 @@ export async function getDiagnostic(userId: string, goalId: string) {
     include: { messages: { orderBy: { sequence: 'asc' } } },
   })
   if (!session) throw new LearnerResourceNotFoundError('Diagnostic session')
-  if (session.status !== 'READY' && session.questionCount < 3) {
-    throw new LearnerConflictError(
-      'Answer at least three diagnostic questions before completing.',
-    )
-  }
   return serializeDiagnostic(session)
 }
 
@@ -212,6 +204,11 @@ export async function completeDiagnostic(userId: string, goalId: string) {
     include: { messages: { orderBy: { sequence: 'asc' } } },
   })
   if (!session) throw new LearnerResourceNotFoundError('Diagnostic session')
+  if (session.status !== 'READY' && session.questionCount < 3) {
+    throw new LearnerConflictError(
+      'Answer at least three diagnostic questions before completing.',
+    )
+  }
   const context = await getContext(userId, goalId)
   const diagnosis = await ai(
     `root_cause_diagnosis:${DIAGNOSIS_PROMPT_VERSION}`,

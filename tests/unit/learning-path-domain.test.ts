@@ -1,3 +1,4 @@
+import { z } from 'zod'
 import { describe, expect, it } from 'vitest'
 import { validateLearningMapGraph } from '#/portals/learner/path/graph'
 import {
@@ -5,6 +6,7 @@ import {
   moduleOutputSchema,
   submissionInputSchema,
 } from '#/portals/learner/path/schemas'
+import { createInitialDiagnosticTurn } from '#/portals/learner/path/diagnostic'
 
 const nodes = [
   {
@@ -34,6 +36,14 @@ const nodes = [
 ]
 
 describe('learning path boundaries', () => {
+  it('starts diagnostics with an immediate, goal-specific question', () => {
+    const turn = createInitialDiagnosticTurn('Calculus readiness')
+
+    expect(turn.assistantMessage).toContain('Calculus readiness')
+    expect(turn.readiness).toBe('CONTINUE')
+    expect(turn.uncertaintyScore).toBe(100)
+  })
+
   it('requires idempotency and an optimistic version for diagnostic answers', () => {
     expect(
       diagnosticAnswerSchema.safeParse({ answer: 'I would start here.' })
@@ -134,6 +144,40 @@ describe('learning path boundaries', () => {
     expect(
       module.activities.some((activity) => activity.type === 'REFLECTION'),
     ).toBe(true)
+  })
+
+  it('uses an OpenAI-compatible schema for generated module sections', () => {
+    const jsonSchema = z.toJSONSchema(moduleOutputSchema)
+
+    expect(JSON.stringify(jsonSchema)).not.toContain('"oneOf"')
+    expect(
+      moduleOutputSchema.safeParse({
+        title: 'Module',
+        purpose: 'Purpose',
+        prerequisites: [],
+        outcomes: ['Outcome'],
+        sections: [
+          { type: 'UNKNOWN', heading: 'Invalid', body: 'Body' },
+          { type: 'EXAMPLE', heading: 'Example', body: 'Body' },
+        ],
+        activities: [
+          {
+            type: 'EXERCISE',
+            title: 'Try it',
+            prompt: 'Do it',
+            rubric: ['Correctness'],
+            required: true,
+          },
+          {
+            type: 'REFLECTION',
+            title: 'Reflect',
+            prompt: 'Explain it',
+            rubric: ['Clarity'],
+            required: true,
+          },
+        ],
+      }).success,
+    ).toBe(false)
   })
 
   it('rejects empty or oversized submission text', () => {

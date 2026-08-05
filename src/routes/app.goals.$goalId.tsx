@@ -1,12 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { GoalOverview } from './-components/GoalOverview'
+import { Outlet, createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/app/goals/$goalId')({
-  head: () => ({ meta: [{ title: 'Learning goal | Accel Sphere' }] }),
-  component: GoalRoute,
+  component: GoalLayout,
 })
 
-function GoalRoute() {
-  const { goalId } = Route.useParams()
-  return <GoalOverview goalId={goalId} />
+export function GoalLayout() {
+  return <Outlet />
 }

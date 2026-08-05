@@ -122,23 +122,11 @@ export const learningMapResponseSchema = z.object({
   }),
 })
 
-const moduleSectionSchema = z.discriminatedUnion('type', [
-  z.object({
-    type: z.literal('EXPLANATION'),
-    heading: z.string(),
-    body: z.string(),
-  }),
-  z.object({
-    type: z.literal('EXAMPLE'),
-    heading: z.string(),
-    body: z.string(),
-  }),
-  z.object({
-    type: z.literal('CHECKPOINT'),
-    heading: z.string(),
-    body: z.string(),
-  }),
-])
+const moduleSectionSchema = z.object({
+  type: z.enum(['EXPLANATION', 'EXAMPLE', 'CHECKPOINT']),
+  heading: z.string(),
+  body: z.string(),
+})
 const activityDraftSchema = z.object({
   type: z.enum(['EXERCISE', 'PROJECT', 'REFLECTION', 'TEACH_BACK']),
   title: z.string().min(1).max(120),
